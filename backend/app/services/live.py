@@ -41,7 +41,7 @@ from app.services.ocr import decode_image, hamming, ocr_engine, phash
 from app.services.ocr.ink import Ink, ink_map, match, new_writing, same_board as same_strokes
 from app.services.text_utils import clean_ocr, same_board, similarity, topics_differ
 
-log = logging.getLogger("focs.live")
+log = logging.getLogger("studymate.live")
 
 # Fitted on three recorded lectures (PW physics and maths on a pen tablet, a Hindi NEET zoology board; 2026-10-20):
 NEW_WRITING = 0.15   # share of a board's writing added since its notes that is worth writing them again
@@ -141,7 +141,7 @@ def _live_engine(engine: str | None) -> str | None:
     fallback and the key for notes shared between students, and StudyMateOCR alone does that for a third of the CPU,
     which on a laptop playing the lecture is the difference between a smooth video and a stutter at every board."""
     if engine is None and vision.available() and ocr_engine.resolve_mode(None) == "auto":
-        return "focs"
+        return "studymate"
     return engine
 
 
@@ -150,7 +150,7 @@ def ocr_is_enough(ocr) -> bool:
     high confidence. Handwriting, boards and photos read below the bar and still go to the vision model, which reads
     them far better (real benchmark: handwriting 58% CER for StudyMateOCR, 43% for the vision model; slides the other way
     round), so routing saves the call on slides without losing accuracy anywhere."""
-    return (ocr.engine == "focs" and len(ocr.lines) >= settings.OCR_TRUST_MIN_LINES
+    return (ocr.engine == "studymate" and len(ocr.lines) >= settings.OCR_TRUST_MIN_LINES
             and ocr.confidence >= settings.OCR_TRUST_CONFIDENCE and not _MATHY.search(ocr.text))
 
 
@@ -179,7 +179,7 @@ def _write_notes(db: Session, user: User, text: str, prev_topic: str | None, pat
     if board == "":
         return {"is_lecture": False, "source": "vision"}, ai_ok
     notes_text = text
-    if board is None and not trust_ocr and img is not None and ocr_used == "focs" and ocr_engine.resolve_mode(None) == "auto":
+    if board is None and not trust_ocr and img is not None and ocr_used == "studymate" and ocr_engine.resolve_mode(None) == "auto":
         fuller = clean_ocr(ocr_engine.run(img, "auto").text)
         if len(fuller) >= settings.OCR_MIN_CHARS:
             notes_text = fuller
@@ -328,7 +328,7 @@ def _write_up(db: Session, user: User, session: StudySession, st: _State, board:
 _frame_slots = threading.BoundedSemaphore(settings.FRAME_SLOTS or max(2, os.cpu_count() or 2))
 FORCE_WAIT_S = 20.0  # Capture now: the student is watching for it
 
-_writer = ThreadPoolExecutor(max_workers=8, thread_name_prefix="focs-notes")  # mostly waiting on the AI providers
+_writer = ThreadPoolExecutor(max_workers=8, thread_name_prefix="studymate-notes")  # mostly waiting on the AI providers
 
 
 def _write_behind(session_id: int, user_id: int, board: _Board, job: _Job, engine: str | None) -> None:

@@ -14,11 +14,11 @@ from app.models.user import User
 from app.models.weak import WeakTopic
 from app.models.working import WorkingCheck
 
-NOT_REAL = ("demo.focs.%", "%@example.com", "%.invalid")
+NOT_REAL = ("demo.studymate.%", "%@example.com", "%.invalid")
 
 
 def real_students(db: Session) -> list[User]:
-    """Active students only: no demo (demo.focs.*), test (@example.com, .invalid), mentor or switched-off accounts."""
+    """Active students only: no demo (demo.studymate.*), test (@example.com, .invalid), mentor or switched-off accounts."""
     q = select(User).where(func.coalesce(User.role, "student") == "student", User.is_active.is_not(False))
     for pattern in NOT_REAL:
         q = q.where(User.email.not_ilike(pattern))

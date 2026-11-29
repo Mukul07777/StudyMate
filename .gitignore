@@ -7,8 +7,8 @@ venv/
 
 # Secrets & local data
 .env
-backend/focs.db
-backend/focs.db-*
+backend/*.db
+backend/*.db-*
 backend/storage/
 _backup/
 

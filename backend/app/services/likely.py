@@ -23,7 +23,7 @@ from app.services import topic_notes
 from app.services.llm import LLMUnavailable, llm
 from app.services.syllabus import Chapter, Syllabus
 
-log = logging.getLogger("focs.likely")
+log = logging.getLogger("studymate.likely")
 
 KIND = "asked"
 # chapters ranked in one request; the rest wait for the next. With the room a reasoning model is given to think

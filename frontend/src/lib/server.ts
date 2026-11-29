@@ -4,17 +4,17 @@
  *  shell does is learn where your StudyMate server is and hand the app over to it; from then on the app shows the
  *  server's own pages, exactly as a browser would. So the app is never a version behind the web, and it needs no
  *  special access to the server. */
-const KEY = "focs-server";
+const KEY = "studymate-server";
 const SHELL = "http://localhost";  // where the app serves its own screen from (mobile/capacitor.config.json)
 
 /** This build is the app's shell. */
-export const IS_SHELL = import.meta.env.VITE_FOCS_APP === "1";
+export const IS_SHELL = import.meta.env.VITE_STUDYMATE_APP === "1";
 /** Running inside the Android app, as its shell or as a server's pages shown in it (the app adds "StudyMateApp" to the
  *  browser's name). There is one window there, nowhere to save a file to and no printer. */
 export const IN_APP = IS_SHELL || /\bStudyMateApp\b/.test(navigator.userAgent);
-const BUILT_IN = String(import.meta.env.VITE_FOCS_SERVER ?? "").trim();
+const BUILT_IN = String(import.meta.env.VITE_STUDYMATE_SERVER ?? "").trim();
 
-/** "192.168.1.5:8000" → "http://192.168.1.5:8000"; "focs.example.com/" → "https://focs.example.com". */
+/** "192.168.1.5:8000" → "http://192.168.1.5:8000"; "studymate.example.com/" → "https://studymate.example.com". */
 export function tidyAddress(address: string): string {
   const a = address.trim().replace(/\s+/g, "").replace(/\/+$/, "");
   if (!a || /^https?:\/\//i.test(a)) return a;

@@ -59,7 +59,7 @@ export function useFocus(activity: FocusActivity, active: boolean, needsAttentio
 export const welcomeBack = (secs: number) =>
   toast.success(`Welcome back. ${secs >= 60 ? `Your lecture was paused for ${formatPaused(secs)}; it's` : "It's"} still the same session and your notes are safe.`);
 
-const LIVE_KEY = "focs-live-session";
+const LIVE_KEY = "studymate-live-session";
 export function rememberLive(id: number) { try { localStorage.setItem(LIVE_KEY, JSON.stringify({ id, at: Date.now() })); } catch { /* private mode */ } }
 export function forgetLive() { try { localStorage.removeItem(LIVE_KEY); } catch { /* private mode */ } }
 /** the lecture this browser had open in the last 12 hours (the tab may have been discarded during a long pause) */

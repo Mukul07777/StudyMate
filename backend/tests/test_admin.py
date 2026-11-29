@@ -61,7 +61,7 @@ def test_admin_panel_has_its_own_sign_in(client, admin_panel):
     assert client.get("/api/admin/overview").status_code == 401
 
     assert _admin_login(client, password="wrong-password-1").status_code == 401
-    assert _admin_login(client, username="root@focs").status_code == 401
+    assert _admin_login(client, username="root@studymate").status_code == 401
     r = _admin_login(client, username="  Admin@StudyMate ")  # the ID is not case-sensitive
     assert r.status_code == 200 and r.json()["username"] == "admin@studymate"
     admin = {"Authorization": f"Bearer {r.json()['token']}"}
@@ -122,9 +122,9 @@ def test_admin_hash_survives_the_env_file(tmp_path):
 
     hashed = hash_password("panel-password-1")
     env = tmp_path / ".env"
-    env.write_text(f"ADMIN_USERNAME=boss@focs\nADMIN_PASSWORD_HASH='{hashed}'\n", encoding="utf-8")
+    env.write_text(f"ADMIN_USERNAME=boss@studymate\nADMIN_PASSWORD_HASH='{hashed}'\n", encoding="utf-8")
     loaded = Settings(_env_file=str(env))
-    assert loaded.ADMIN_USERNAME == "boss@focs" and loaded.ADMIN_PASSWORD_HASH == hashed
+    assert loaded.ADMIN_USERNAME == "boss@studymate" and loaded.ADMIN_PASSWORD_HASH == hashed
     assert verify_password("panel-password-1", loaded.ADMIN_PASSWORD_HASH)
 
 
@@ -160,13 +160,13 @@ def test_set_admin_script_updates_env_in_place(tmp_path, monkeypatch):
     script = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(script)
     env = tmp_path / ".env"
-    env.write_text("GROQ_API_KEY=keep-me\nADMIN_USERNAME=old@focs\nSECRET_KEY=keep-me-too\n", encoding="utf-8")
+    env.write_text("GROQ_API_KEY=keep-me\nADMIN_USERNAME=old@studymate\nSECRET_KEY=keep-me-too\n", encoding="utf-8")
     monkeypatch.setattr(script, "ENV", env)
 
     hashed = hash_password("panel-password-1")
     script.save({"ADMIN_USERNAME": "admin@studymate", "ADMIN_PASSWORD_HASH": f"'{hashed}'"})
     text = env.read_text(encoding="utf-8")
-    assert "GROQ_API_KEY=keep-me" in text and "SECRET_KEY=keep-me-too" in text and "old@focs" not in text
+    assert "GROQ_API_KEY=keep-me" in text and "SECRET_KEY=keep-me-too" in text and "old@studymate" not in text
     loaded = Settings(_env_file=str(env))
     assert loaded.ADMIN_USERNAME == "admin@studymate" and verify_password("panel-password-1", loaded.ADMIN_PASSWORD_HASH)
 

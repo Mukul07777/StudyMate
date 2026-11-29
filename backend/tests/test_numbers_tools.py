@@ -65,7 +65,7 @@ def test_ranking_counts_real_students_only_and_falls_back_to_weight(client):
     a, b = syl.chapters[40], syl.chapters[41]
     with SessionLocal() as db:
         real = _users(db, [f"rk.real{i}@school.in" for i in range(2)])
-        fake = _users(db, ["demo.focs.rk@school.in", "rk.t@example.com", "rk.t@x.invalid"])
+        fake = _users(db, ["demo.studymate.rk@school.in", "rk.t@example.com", "rk.t@x.invalid"])
         db.add_all([WeakTopic(user_id=real[0], chapter_id=a.id, misses=2, checks=[]),
                     WeakTopic(user_id=real[1], chapter_id=b.id, misses=1, checks=[])])
         db.add_all([WeakTopic(user_id=f, chapter_id=b.id, misses=50, checks=[]) for f in fake])

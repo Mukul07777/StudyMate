@@ -11,7 +11,7 @@ from functools import lru_cache
 
 import httpx
 
-log = logging.getLogger("focs.youtube")
+log = logging.getLogger("studymate.youtube")
 _ID = re.compile(r"(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/|v/))([A-Za-z0-9_-]{11})")
 
 

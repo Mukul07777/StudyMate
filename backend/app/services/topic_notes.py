@@ -30,7 +30,7 @@ from app.services.llm import LLMUnavailable, llm, restore_backslashes, wrap_form
 from app.services import syllabus
 from app.services.syllabus import Chapter, Syllabus, Topic
 
-log = logging.getLogger("focs.library")
+log = logging.getLogger("studymate.library")
 
 SEED_DIR = BACKEND_DIR / "app" / "assets" / "notes"
 RETIRE_AFTER_REPORTS = 3  # students who reported a mistake before a note is thrown away and written again

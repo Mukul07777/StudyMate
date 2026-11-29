@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     APP_NAME: str = "StudyMate"
     APP_VERSION: str = "1.4.0"
     ENV: str = "development"  # development | production
-    SENTRY_DSN: str = ""  # error reports (sentry.io, project focs-backend); empty = off
+    SENTRY_DSN: str = ""  # error reports (sentry.io, project studymate-backend); empty = off
     HOST: str = "127.0.0.1"
     PORT: int = 8000
     CORS_ORIGINS: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     # Database: SUPABASE_DB_URL (Postgres) when set, else the local SQLite file.
     # An explicit DATABASE_URL overrides both (used by tests and Docker).
     DATABASE_URL: str = ""
-    SQLITE_PATH: Path = BACKEND_DIR / "focs.db"
+    SQLITE_PATH: Path = BACKEND_DIR / "studymate.db"
 
     # Supabase (database + storage for board snapshots)
     SUPABASE_URL: str = ""
@@ -103,7 +103,7 @@ class Settings(BaseSettings):
     FRONTEND_DIST: Path = REPO_DIR / "frontend" / "dist"
 
     # OCR / live capture
-    OCR_ENGINE: str = "auto"  # auto (ensemble) | focs | rapid
+    OCR_ENGINE: str = "auto"  # auto (ensemble) | studymate | rapid
     # CPU threads each OCR model may use. Left to itself ONNX Runtime takes every core, and a laptop running StudyMate
     # next to the lecture video stuttered on every new board (15 CPU-seconds in 3.5 s on 12 cores).
     OCR_THREADS: int = 2
@@ -120,7 +120,7 @@ class Settings(BaseSettings):
     OCR_TRUST_CONFIDENCE: float = 0.96
     OCR_TRUST_MIN_LINES: int = 3
     # Ensemble rule, fitted on the frame benchmark (scripts/benchmark_ocr.py --analyze):
-    # pick StudyMateOCR when conf_focs + margin (+ math bonus) >= conf_ppocr
+    # pick StudyMateOCR when conf_studymate + margin (+ math bonus) >= conf_ppocr
     OCR_ENSEMBLE_MARGIN: float = 0.0
     OCR_MATH_BONUS: float = 0.08
     FRAME_HASH_THRESHOLD: int = 2        # Hamming distance (of 64) at or below which frames are "the same board"

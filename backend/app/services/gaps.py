@@ -38,7 +38,7 @@ from app.services import ai, question_bank, syllabus
 from app.services.llm import LLMUnavailable, llm
 from app.services.syllabus import Chapter, Syllabus
 
-log = logging.getLogger("focs.gaps")
+log = logging.getLogger("studymate.gaps")
 
 MAX_LINKS = 4
 POOL_LIMIT = 220
@@ -567,7 +567,7 @@ def batch_roots(db: Session, user_ids: list[int]) -> dict[str, Any]:
 
 
 GAP_FEATURES = ("gap_trace", "gap_lesson")
-DEMO_PREFIX = "demo.focs."  # scripts/seed_demo.py's accounts
+DEMO_PREFIX = "demo.studymate."  # scripts/seed_demo.py's accounts
 
 
 def proof(db: Session, only: set[int] | None = None) -> dict[str, Any]:

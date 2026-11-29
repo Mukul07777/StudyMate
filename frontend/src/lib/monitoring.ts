@@ -1,4 +1,4 @@
-// Error reports to Sentry (project focs-frontend): every crash screen, and once Sentry has loaded, any uncaught error
+// Error reports to Sentry (project studymate-frontend): every crash screen, and once Sentry has loaded, any uncaught error
 // or rejected promise. Off without VITE_SENTRY_DSN (read from backend/.env at build time).
 //
 // Sentry's code (~30 KB gzipped) loads after the first page has drawn, so it never slows the first visit; a crash

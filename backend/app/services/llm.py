@@ -24,7 +24,7 @@ import httpx
 from app.core.config import settings
 from app.services import ledger
 
-log = logging.getLogger("focs.llm")
+log = logging.getLogger("studymate.llm")
 
 
 class LLMUnavailable(RuntimeError):

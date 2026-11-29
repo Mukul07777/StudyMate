@@ -26,7 +26,7 @@ from app.models.user import User
 from app.services import ledger, pricing
 from app.services.mentors import seat_holds, slot_taken
 
-log = logging.getLogger("focs.payments")
+log = logging.getLogger("studymate.payments")
 ORDERS_URL = "https://api.razorpay.com/v1/orders"
 
 
@@ -71,7 +71,7 @@ def start(db: Session, user: User, purpose: str, amount_inr: int, description: s
     if kind == "razorpay":
         try:
             r = httpx.post(ORDERS_URL, auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET), timeout=15,
-                           json={"amount": amount_inr * 100, "currency": "INR", "receipt": f"focs-{payment.id}",
+                           json={"amount": amount_inr * 100, "currency": "INR", "receipt": f"studymate-{payment.id}",
                                  "notes": {"purpose": purpose, "user": str(user.id)}})
             r.raise_for_status()
             payment.order_id = r.json()["id"]

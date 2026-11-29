@@ -146,7 +146,7 @@ def open_file(item_id: int, db: Session = Depends(get_db), user: User = Depends(
         raise HTTPException(status_code=404, detail="That file isn't here any more.")
     item.opens = (item.opens or 0) + 1
     db.commit()
-    return Response(data, media_type=item.content_type, headers={"Content-Disposition": f'inline; filename="focs-campus-{item.id}.{TYPES[item.content_type]}"',
+    return Response(data, media_type=item.content_type, headers={"Content-Disposition": f'inline; filename="studymate-campus-{item.id}.{TYPES[item.content_type]}"',
                                                                  "Cache-Control": "private, max-age=3600"})
 
 

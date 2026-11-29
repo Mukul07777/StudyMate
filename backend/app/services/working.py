@@ -31,7 +31,7 @@ from app.services import ai, gaps, syllabus, vision, weak
 from app.services.llm import LLMUnavailable, fix_latex, llm, restore_backslashes
 from app.services.syllabus import Chapter, Syllabus
 
-log = logging.getLogger("focs.working")
+log = logging.getLogger("studymate.working")
 
 # what went wrong, in a teacher's words; the first four are slips (the idea was there), the rest are gaps in the idea
 ERRORS: dict[str, str] = {

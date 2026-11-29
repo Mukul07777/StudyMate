@@ -15,7 +15,7 @@ Runs through the app itself (the real endpoints, in-process) on the database in 
     shows slips against gaps, and a slip in torque points at the same trigonometry root as their trace
   - a verified B.Tech senior, and an "Ask a senior" question with StudyMate's draft checked and a senior's answer accepted
 
-Every account is named "Demo …" with a demo.focs.*@example.com address, and every post starts with "[Demo]", so
+Every account is named "Demo …" with a demo.studymate.*@example.com address, and every post starts with "[Demo]", so
 nobody mistakes them for real students. Run it once with the AI key the demo will use (notes and translations are
 written then and kept); --reset deletes the demo accounts and everything in them first.
 """
@@ -44,7 +44,7 @@ ROOM = "Demo: Work and energy"
 
 
 def email(key: str) -> str:
-    return f"demo.focs.{key}@{DOMAIN}"
+    return f"demo.studymate.{key}@{DOMAIN}"
 
 
 def seed(client, password: str, reset: bool = False) -> dict:
@@ -79,7 +79,7 @@ def seed(client, password: str, reset: bool = False) -> dict:
         for user in db.scalars(select(User).where(User.email.in_([email(k) for k in ACCOUNTS]))):
             user.plan = "pro"
             if user.email == email("senior"):  # the college email check, done for the demo (no inbox to read a code from)
-                user.college_email, user.college_verified_at, user.verified_semester = "demo.focs.senior@nsut.ac.in", utcnow() - timedelta(days=1), 5
+                user.college_email, user.college_verified_at, user.verified_semester = "demo.studymate.senior@nsut.ac.in", utcnow() - timedelta(days=1), 5
         db.commit()
 
     def lecture(who: str, title: str, boards: list[list[str]], room_session: int | None = None) -> int:
@@ -233,7 +233,7 @@ def seed(client, password: str, reset: bool = False) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--password", default="focs-demo-2026", help="one password for every demo account")
+    ap.add_argument("--password", default="studymate-demo-2026", help="one password for every demo account")
     ap.add_argument("--reset", action="store_true", help="delete the demo accounts and their data first")
     args = ap.parse_args()
 

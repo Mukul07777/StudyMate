@@ -17,7 +17,7 @@ from PIL import Image
 
 from app.core.config import settings
 
-log = logging.getLogger("focs.storage")
+log = logging.getLogger("studymate.storage")
 FRAMES_DIR = settings.STORAGE_DIR / "frames"
 _http: httpx.Client | None = None
 

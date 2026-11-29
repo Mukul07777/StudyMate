@@ -246,7 +246,7 @@ def main() -> None:
                          "already did keep its result)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
-    for name in ("httpx", "focs.llm"):
+    for name in ("httpx", "studymate.llm"):
         logging.getLogger(name).setLevel(logging.WARNING)
     WORK.mkdir(parents=True, exist_ok=True)
     questions = parse(Path(args.src))

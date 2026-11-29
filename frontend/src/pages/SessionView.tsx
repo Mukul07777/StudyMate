@@ -80,7 +80,7 @@ export default function SessionView() {
     mutationFn: () => api.deleteSession(id),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["sessions"] }); toast.success("Lecture deleted"); navigate("/app/library"); },
   });
-  const exportMd = useMutation({ mutationFn: async () => downloadResponse(await api.exportSession(id), "focs-notes.md") });
+  const exportMd = useMutation({ mutationFn: async () => downloadResponse(await api.exportSession(id), "studymate-notes.md") });
 
   if (isLoading) return <div className="space-y-4"><Skeleton className="h-24" /><Skeleton className="h-64" /><Skeleton className="h-64" /></div>;
   if (error || !s) return <EmptyState icon={<Sparkles className="h-6 w-6" />} title="Lecture not found" action={<Link to="/app/library"><Button>Back to library</Button></Link>} />;

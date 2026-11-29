@@ -8,10 +8,10 @@ if (keystoreFile.exists()) {
 }
 
 android {
-    namespace "com.focs.app"
+    namespace "com.studymate.app"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.focs.app"
+        applicationId "com.studymate.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

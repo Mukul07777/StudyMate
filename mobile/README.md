@@ -49,7 +49,7 @@ which locks files that change as fast as a build's do.
 
 The app needs a StudyMate server it can reach.
 
-- **StudyMate on the internet** (the real set-up): put its address in `server.txt` (`https://focs.example.com`) and build.
+- **StudyMate on the internet** (the real set-up): put its address in `server.txt` (`https://studymate.example.com`) and build.
   The app opens it directly.
 - **StudyMate on this computer, phone on the same Wi-Fi** (for trying it out): start StudyMate with `mobile\serve_for_phone.bat`
   instead of `run.bat`. It prints a line like `On your phone : http://192.168.1.5:8000`. Type that into the app.
@@ -68,7 +68,7 @@ Settings, Server, and the app comes back to its own screen whenever the server d
 
 ## Before publishing
 
-- **App id**: `com.focs.app` in `capacitor.config.json` and `android/app/build.gradle`. It can never change once the
+- **App id**: `com.studymate.app` in `capacitor.config.json` and `android/app/build.gradle`. It can never change once the
   app is on the Play Store, so set the one you want first (the Java package folder follows it).
 - **Signing**: a debug APK is fine for your own phones. For anything you hand out, make a key once and build a
   release: see `keystore.properties.example`, then `build_apk.bat release` writes `StudyMate.apk`. Keep the key safe:

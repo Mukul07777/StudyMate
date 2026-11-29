@@ -7,7 +7,7 @@ COPY frontend/ ./
 # docker build --build-arg VITE_EDITION=bridge: the event build (opens on the bridge, shows only its screens)
 ARG VITE_EDITION=""
 ENV VITE_EDITION=$VITE_EDITION
-# docker build --build-arg VITE_SENTRY_DSN=<focs-frontend DSN>: the web app's error reports (empty = off)
+# docker build --build-arg VITE_SENTRY_DSN=<studymate-frontend DSN>: the web app's error reports (empty = off)
 ARG VITE_SENTRY_DSN=""
 ENV VITE_SENTRY_DSN=$VITE_SENTRY_DSN
 RUN npm run build
@@ -24,8 +24,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ .
 COPY --from=web /web/dist /app/frontend/dist
 # run as an ordinary user: /data (the compose volume) and the backend folder (a plain `docker run`) stay writable
-RUN useradd --create-home --uid 1000 focs && mkdir -p /data && chown -R focs:focs /data /app/backend
-USER focs
+RUN useradd --create-home --uid 1000 studymate && mkdir -p /data && chown -R studymate:studymate /data /app/backend
+USER studymate
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=3   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)" || exit 1
 # one worker: live classes and rate limits are in memory. Room messages are small: 64 KB per websocket message.

@@ -640,7 +640,7 @@ function Institutes() {
             For colleges, it fits the first-year bridge course.</p>
           <a href={INSTITUTE_MAIL} className="mt-auto pt-6">
             <Button variant="primary" className="w-full border-band-fg bg-band-fg text-band hover:border-band-fg hover:bg-band-fg hover:opacity-85">Book a 15-minute demo</Button>
-            <span className="mt-2 block text-center text-xs text-band-muted">{SITE.supportEmail}</span>
+            {SITE.supportEmail && <span className="mt-2 block text-center text-xs text-band-muted">{SITE.supportEmail}</span>}
           </a>
         </div>
         <div className="grid gap-px bg-line sm:grid-cols-2">
@@ -791,7 +791,7 @@ export default function Landing() {
               {p.name === "Institute" ? (
                 <a href={INSTITUTE_MAIL} className="mt-8">
                   <Button variant="secondary" className="w-full">Talk to us</Button>
-                  <span className="mt-2 block text-center text-xs text-muted">{SITE.supportEmail}</span>
+                  {SITE.supportEmail && <span className="mt-2 block text-center text-xs text-muted">{SITE.supportEmail}</span>}
                 </a>
               ) : (
                 <Link to={cta} className="mt-8">
@@ -844,7 +844,7 @@ export default function Landing() {
       <footer className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-5 px-5 py-10 text-sm text-muted sm:flex-row sm:px-8">
         <Logo className="text-fg" />
         <div className="caps flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-medium">
-          <a href={`mailto:${SITE.supportEmail}`} className="inline-flex min-h-11 items-center hover:text-fg">Contact {SITE.supportEmail}</a>
+          {SITE.supportEmail && <a href={`mailto:${SITE.supportEmail}`} className="inline-flex min-h-11 items-center hover:text-fg">Contact {SITE.supportEmail}</a>}
           <Link to="/mentor/signup" className="inline-flex min-h-11 items-center hover:text-fg">Become a mentor</Link>
           <Link to="/privacy" className="inline-flex min-h-11 items-center hover:text-fg">Privacy</Link>
           <Link to="/terms" className="inline-flex min-h-11 items-center hover:text-fg">Terms</Link>

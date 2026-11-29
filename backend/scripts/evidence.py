@@ -9,7 +9,7 @@ It never writes to it: on Postgres the whole run is one READ ONLY transaction.
 Privacy, by construction:
   - only counts and shares leave the database: no name, email, school or answer is ever printed;
   - any group smaller than MIN_GROUP students is not shown (it could point at a person);
-  - demo accounts (demo.focs.*), test addresses (@example.com, .invalid), mentors and inactive accounts are left out.
+  - demo accounts (demo.studymate.*), test addresses (@example.com, .invalid), mentors and inactive accounts are left out.
 
 Silent tracing needs each exam chapter's chain (what it rests on). They are the same for every student and hold no
 student data. The live database has them once the new code runs there (scripts/warm_chains.py builds the top ones);

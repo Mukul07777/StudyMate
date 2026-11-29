@@ -1,6 +1,6 @@
 """Render full lecture-frame scenes for the end-to-end OCR benchmark.
 
-    python -m focs_ocr.scenes --n 240          (writes ml/data/bench)
+    python -m studymate_ocr.scenes --n 240          (writes ml/data/bench)
 
 Writes PNG frames plus labels.json (ground-truth lines in reading order). Scenes use a seed
 disjoint from training, and whole-frame degradation (down-scaling, video JPEG) instead of the

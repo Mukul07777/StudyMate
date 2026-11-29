@@ -21,7 +21,7 @@ from app.services import ai, ledger, live, usage, vision, youtube
 from app.services.llm import LLMUnavailable, ensure_budget, fix_latex, parse_json, restore_backslashes
 from app.services.text_utils import topics_differ
 
-log = logging.getLogger("focs.link")
+log = logging.getLogger("studymate.link")
 
 MIN_CLIP_S = 20
 MAX_CLIP_S = 600

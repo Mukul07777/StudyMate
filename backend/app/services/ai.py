@@ -13,7 +13,7 @@ from app.services.math_text import clean_option
 from app.services.llm import LLMUnavailable, fix_latex, llm, restore_backslashes, wrap_formula_bullets
 from app.services.text_utils import clean_ocr, guess_subject
 
-log = logging.getLogger("focs.ai")
+log = logging.getLogger("studymate.ai")
 
 SUBJECTS = "Physics | Chemistry | Mathematics | Biology | Computer Science | Economics | Commerce | General"
 

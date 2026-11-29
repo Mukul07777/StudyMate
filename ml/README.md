@@ -17,7 +17,7 @@ video frames, and a lot of mathematics. StudyMateOCR is trained for exactly that
 
 ## Data (synthetic, rendered on the fly)
 
-Every training line is generated at load time (`focs_ocr/synth.py`), so the model never sees the same
+Every training line is generated at load time (`studymate_ocr/synth.py`), so the model never sees the same
 image twice:
 
 * **Text** (`corpus.py`): textbook formulas and chemistry, randomised equations, exam phrasing
@@ -44,7 +44,7 @@ train_ocr.bat --steps 3000       :: quick run
   padded to multiples of 64 px — this cut padding waste and GPU memory enough to run 4× faster on a
   6 GB laptop GPU.
 * fp16, not bf16: cuDNN's fused LSTM kernel doesn't run in bf16, and the unrolled fallback is ~3× slower.
-* Checkpoints, metrics and the ONNX export land in `ml/runs/focsocr-v1/`; the best checkpoint is
+* Checkpoints, metrics and the ONNX export land in `ml/runs/studymateocr-v1/`; the best checkpoint is
   exported to `backend/app/assets/ocr/` together with `charset.json` and `model_card.json`
   (an ONNX-vs-PyTorch parity check runs on export).
 

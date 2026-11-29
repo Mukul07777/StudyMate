@@ -13,7 +13,7 @@ from jwt import PyJWKClient
 
 from app.core.config import settings
 
-log = logging.getLogger("focs.google")
+log = logging.getLogger("studymate.google")
 
 GOOGLE_KEYS = "https://www.googleapis.com/oauth2/v3/certs"
 ISSUERS = ("accounts.google.com", "https://accounts.google.com")

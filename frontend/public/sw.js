@@ -5,7 +5,7 @@
  *   as soon as there is a connection.
  * - /api/* is never touched here: the app keeps its own per-account copy of data and clears it on sign-out.
  */
-const CACHE = "focs-shell-v1";
+const CACHE = "studymate-shell-v1";
 const SHELL = ["/", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png"];
 
 self.addEventListener("install", (event) => {

@@ -58,7 +58,7 @@ def part(set_name: str, subject: str) -> Path:
 def _get(url: str, **params) -> httpx.Response:
     for attempt in range(5):
         try:
-            r = httpx.get(url, params=params or None, timeout=120, follow_redirects=True, headers={"User-Agent": "focs-bank-import"})
+            r = httpx.get(url, params=params or None, timeout=120, follow_redirects=True, headers={"User-Agent": "studymate-bank-import"})
             if r.status_code < 500 and r.status_code != 429:
                 r.raise_for_status()
                 return r
@@ -230,7 +230,7 @@ def main() -> None:
     args = ap.parse_args()
     pyq.background()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
-    for name in ("httpx", "focs.llm", "focs.ocr"):
+    for name in ("httpx", "studymate.llm", "studymate.ocr"):
         logging.getLogger(name).setLevel(logging.WARNING)
     from app.core.database import init_db
     init_db()

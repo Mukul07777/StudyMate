@@ -19,7 +19,7 @@ from app.services import ledger
 from app.services.images import open_image, pdf_page_jpeg
 from app.services.llm import LLMUnavailable, ensure_budget, llm, parse_json
 
-log = logging.getLogger("focs.vision")
+log = logging.getLogger("studymate.vision")
 
 MAX_SIDE = 1600  # pixels: enough to read a printed report, small enough to be cheap
 
@@ -108,7 +108,7 @@ def _ask(entry: str, content: list[dict], max_tokens: int, timeout: float, featu
         return None, f"{model} not JSON"  # cut off mid-answer, usually: the next model may finish
 
 
-_pool = ThreadPoolExecutor(max_workers=32, thread_name_prefix="focs-vision")
+_pool = ThreadPoolExecutor(max_workers=32, thread_name_prefix="studymate-vision")
 
 
 def _staggered(chain: list[str], ask, head_start: float) -> dict:

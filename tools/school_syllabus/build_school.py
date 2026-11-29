@@ -15,7 +15,7 @@ import school_senior  # noqa: E402
 from school_topics import FIX, TOPICS  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
-DATA = pathlib.Path("C:/Users/HP/Desktop/focs/backend/app/data/syllabus/school")
+DATA = pathlib.Path("C:/Users/HP/Desktop/studymate/backend/app/data/syllabus/school")
 HEADS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "ncert" / "heads"
 OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else DATA
 NUM = re.compile(r"^(\d{1,2})\.(\d{1,2})(?:\.(\d{1,2}))?\s+(.+)$")

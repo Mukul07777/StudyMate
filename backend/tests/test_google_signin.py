@@ -9,7 +9,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from app.core.config import settings
 from app.services import google_auth
 
-CLIENT = "focs-test.apps.googleusercontent.com"
+CLIENT = "studymate-test.apps.googleusercontent.com"
 KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 OTHER_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 

@@ -745,7 +745,7 @@ def main() -> None:
     ap.add_argument("--live", action="store_true", help="store each batch in the bank as soon as it is checked")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
-    for name in ("httpx", "focs.llm"):
+    for name in ("httpx", "studymate.llm"):
         logging.getLogger(name).setLevel(logging.WARNING)
     pymupdf.TOOLS.mupdf_display_errors(False)  # some coaching PDFs miss a graphics-state resource on every page
     files = unique_pdfs(Path(args.src), args.file)

@@ -154,7 +154,7 @@ function DataCard() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ password: "", confirm: "" });
   const exportData = useMutation({
-    mutationFn: async () => downloadResponse(await api.exportData(), "focs-my-data.json"),
+    mutationFn: async () => downloadResponse(await api.exportData(), "studymate-my-data.json"),
     onSuccess: () => toast.success("Your data is downloading"),
   });
   const remove = useMutation({

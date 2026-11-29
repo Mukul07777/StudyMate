@@ -10,7 +10,7 @@ import logging
 
 from app.core.config import settings
 
-log = logging.getLogger("focs")
+log = logging.getLogger("studymate")
 
 
 def _scrub(event: dict, _hint: dict) -> dict:
@@ -34,7 +34,7 @@ def init_monitoring(build: str) -> bool:
         sentry_sdk.init(
             dsn=settings.SENTRY_DSN,
             environment=settings.ENV,
-            release=f"focs@{settings.APP_VERSION}+{build}",
+            release=f"studymate@{settings.APP_VERSION}+{build}",
             send_default_pii=False,
             max_request_body_size="never",
             traces_sample_rate=0.0,  # errors only: performance tracing has its own quota

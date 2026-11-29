@@ -17,12 +17,12 @@ buildscript {
 
 apply from: "variables.gradle"
 
-// Build outputs can live outside the project (set FOCS_ANDROID_BUILD, as build_apk.bat does): this folder sits in
+// Build outputs can live outside the project (set STUDYMATE_ANDROID_BUILD, as build_apk.bat does): this folder sits in
 // OneDrive, which locks and has damaged files that change as fast as a build's do.
-def focsOut = System.getenv("FOCS_ANDROID_BUILD")
-if (focsOut) {
+def studymateOut = System.getenv("STUDYMATE_ANDROID_BUILD")
+if (studymateOut) {
     allprojects {
-        layout.buildDirectory.set(file("${focsOut}/${project.name}"))
+        layout.buildDirectory.set(file("${studymateOut}/${project.name}"))
     }
 }
 

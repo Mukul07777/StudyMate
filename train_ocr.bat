@@ -1,7 +1,7 @@
 @echo off
 rem Train StudyMateOCR, export it to the backend and benchmark it end to end.
 rem   train_ocr.bat                 full run (22k steps, ~1 h on an RTX 4050)
-rem   train_ocr.bat --steps 3000    quick run; any extra arguments go to focs_ocr.train
+rem   train_ocr.bat --steps 3000    quick run; any extra arguments go to studymate_ocr.train
 setlocal EnableExtensions
 cd /d "%~dp0"
 set "MLVENV=%~dp0ml\.venv"
@@ -31,11 +31,11 @@ echo [3/5] Fetching fonts and word list from GitHub ...
 "%MLPY%" ml\scripts\download_assets.py
 if errorlevel 1 goto :fail
 
-echo [4/5] Training (checkpoints in ml\runs\focsocr-v1) ...
+echo [4/5] Training (checkpoints in ml\runs\studymateocr-v1) ...
 pushd ml
-"%MLPY%" -m focs_ocr.train --name focsocr-v1 %*
+"%MLPY%" -m studymate_ocr.train --name studymateocr-v1 %*
 if errorlevel 1 ( popd & goto :fail )
-"%MLPY%" -m focs_ocr.scenes --n 240
+"%MLPY%" -m studymate_ocr.scenes --n 240
 popd
 
 echo [5/5] Benchmarking against PP-OCRv4 on full lecture frames ...

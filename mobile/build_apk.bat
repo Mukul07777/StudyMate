@@ -28,13 +28,13 @@ echo       Java    : %JAVA_HOME%
 echo       Android : %ANDROID_HOME%
 
 rem ------------------------------------------------------------------ 2. Which server the app opens on first launch
-set "VITE_FOCS_APP=1"
-set "VITE_FOCS_SERVER="
+set "VITE_STUDYMATE_APP=1"
+set "VITE_STUDYMATE_SERVER="
 if exist "%MOBILE%server.txt" (
-  for /f "usebackq eol=# tokens=* delims=" %%L in ("%MOBILE%server.txt") do if not defined VITE_FOCS_SERVER set "VITE_FOCS_SERVER=%%L"
+  for /f "usebackq eol=# tokens=* delims=" %%L in ("%MOBILE%server.txt") do if not defined VITE_STUDYMATE_SERVER set "VITE_STUDYMATE_SERVER=%%L"
 )
-if defined VITE_FOCS_SERVER (
-  echo [2/5] The app will open %VITE_FOCS_SERVER%
+if defined VITE_STUDYMATE_SERVER (
+  echo [2/5] The app will open %VITE_STUDYMATE_SERVER%
 ) else (
   echo [2/5] No address in server.txt: the app will ask for the server when it first opens
 )
@@ -65,7 +65,7 @@ if errorlevel 1 goto :fail
 
 rem ------------------------------------------------------------------ 5. The APK
 rem Build files go outside this folder: it is inside OneDrive, which locks files a build changes quickly.
-set "FOCS_ANDROID_BUILD=%LOCALAPPDATA%\StudyMateAndroidBuild"
+set "STUDYMATE_ANDROID_BUILD=%LOCALAPPDATA%\StudyMateAndroidBuild"
 set "TASK=assembleDebug"
 set "KIND=debug"
 set "APK=app-debug.apk"
@@ -80,10 +80,10 @@ if /i "%~1"=="release" (
 )
 echo [5/5] Building the %KIND% APK - the first build downloads Gradle and takes several minutes ...
 pushd "%MOBILE%android"
-call "%MOBILE%android\gradlew.bat" %TASK% --project-cache-dir "%FOCS_ANDROID_BUILD%\.gradle" --console=plain -q
+call "%MOBILE%android\gradlew.bat" %TASK% --project-cache-dir "%STUDYMATE_ANDROID_BUILD%\.gradle" --console=plain -q
 if errorlevel 1 ( popd & goto :fail )
 popd
-set "BUILT=%FOCS_ANDROID_BUILD%\app\outputs\apk\%KIND%\%APK%"
+set "BUILT=%STUDYMATE_ANDROID_BUILD%\app\outputs\apk\%KIND%\%APK%"
 if not exist "%BUILT%" (
   echo [x] The build finished but %BUILT% is missing.
   goto :fail

@@ -1,6 +1,6 @@
 """StudyMateOCR line recogniser (ONNX Runtime, CPU).
 
-The preprocessing here must stay byte-for-byte equivalent to ``ml/focs_ocr/imaging.py``.
+The preprocessing here must stay byte-for-byte equivalent to ``ml/studymate_ocr/imaging.py``.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from PIL import Image
 
 from app.core.config import settings
 
-log = logging.getLogger("focs.ocr")
+log = logging.getLogger("studymate.ocr")
 
 HEIGHT = 48
 MIN_WIDTH = 16
@@ -58,12 +58,12 @@ def prepare_line(img: np.ndarray) -> np.ndarray:
 
 
 class StudyMateRecognizer:
-    name = "focs"
+    name = "studymate"
 
     def __init__(self, model_dir: Path):
         import onnxruntime as ort
 
-        self.model_path = model_dir / "focsocr.onnx"
+        self.model_path = model_dir / "studymateocr.onnx"
         charset = json.loads((model_dir / "charset.json").read_text(encoding="utf-8"))
         self.chars: str = charset["chars"]
         opts = ort.SessionOptions()

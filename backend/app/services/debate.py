@@ -17,7 +17,7 @@ from typing import Any
 
 from app.services.llm import LLMUnavailable, llm
 
-log = logging.getLogger("focs.debate")
+log = logging.getLogger("studymate.debate")
 
 ROUNDS = 3
 TOPICS_FILE = Path(__file__).resolve().parents[1] / "assets" / "debate_topics.json"

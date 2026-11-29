@@ -30,7 +30,7 @@ from app.models.user import User
 from app.services import ai, live, speech, usage
 from app.services.llm import LLMUnavailable
 
-log = logging.getLogger("focs.voice")
+log = logging.getLogger("studymate.voice")
 
 FOLD_AFTER_S = 120        # talk on one board (or with none) before it is written up
 MIN_FOLD_CHARS = 160      # less than this isn't worth a note

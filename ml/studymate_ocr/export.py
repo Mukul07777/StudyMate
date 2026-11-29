@@ -1,6 +1,6 @@
 """Export the best checkpoint to ONNX + a model card the API/UI can display.
 
-    python -m focs_ocr.export --run runs/focsocr-v1
+    python -m studymate_ocr.export --run runs/studymateocr-v1
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def export_run(run_dir: Path, out_dir: Path = ASSET_DIR) -> Path:
     model = ExportWrapper(net).eval()
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    onnx_path = out_dir / "focsocr.onnx"
+    onnx_path = out_dir / "studymateocr.onnx"
     dummy = torch.randn(1, 1, HEIGHT, 256)
     export_kwargs = dict(
         input_names=["image"], output_names=["probs"], opset_version=17,
@@ -98,12 +98,12 @@ def export_run(run_dir: Path, out_dir: Path = ASSET_DIR) -> Path:
         "onnx_parity_max_abs_diff": max_diff,
     }
     (out_dir / "model_card.json").write_text(json.dumps(card, indent=2, ensure_ascii=False), encoding="utf-8")
-    shutil.copy2(onnx_path, run_dir / "focsocr.onnx")
+    shutil.copy2(onnx_path, run_dir / "studymateocr.onnx")
     print(f"exported {onnx_path} ({onnx_path.stat().st_size/1e6:.1f} MB), parity diff {max_diff:.2e}")
     return onnx_path
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", default=str(ML_ROOT / "runs" / "focsocr-v1"))
+    ap.add_argument("--run", default=str(ML_ROOT / "runs" / "studymateocr-v1"))
     export_run(Path(ap.parse_args().run))

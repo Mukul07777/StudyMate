@@ -15,9 +15,9 @@ from typing import Any
 from app.core.config import settings
 from app.models._util import utcnow
 
-log = logging.getLogger("focs.ledger")
+log = logging.getLogger("studymate.ledger")
 
-current_user: ContextVar[int | None] = ContextVar("focs_ledger_user", default=None)
+current_user: ContextVar[int | None] = ContextVar("studymate_ledger_user", default=None)
 
 _queue: queue.Queue[dict[str, Any]] = queue.Queue()
 _writer: threading.Thread | None = None
@@ -230,7 +230,7 @@ def _ensure_writer() -> None:
     with _writer_lock:
         if _writer and _writer.is_alive():
             return
-        _writer = threading.Thread(target=_run, name="focs-ledger", daemon=True)
+        _writer = threading.Thread(target=_run, name="studymate-ledger", daemon=True)
         _writer.start()
 
 

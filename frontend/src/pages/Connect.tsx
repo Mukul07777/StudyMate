@@ -59,7 +59,7 @@ export default function Connect() {
         <form className="mt-8" onSubmit={(e) => { e.preventDefault(); void connect(); }}>
           <Label htmlFor="server">{unreachable ? "Or use another address" : "Server address"}</Label>
           <Input id="server" value={address} onChange={(e) => { setAddress(e.target.value); setUnsure(""); }} inputMode="url" autoCapitalize="none" autoCorrect="off"
-            spellCheck={false} placeholder="focs.example.com or 192.168.1.5:8000" />
+            spellCheck={false} placeholder="studymate.example.com or 192.168.1.5:8000" />
           {unsure && (
             <p className="mt-2 text-[13px] leading-relaxed text-warn">
               Couldn't confirm a StudyMate server at {unsure}. If the address is right (some phones don't let an app look at a computer on the same Wi-Fi first), open it anyway.

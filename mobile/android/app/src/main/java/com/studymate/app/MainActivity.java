@@ -1,4 +1,4 @@
-package com.focs.app;
+package com.studymate.app;
 
 import android.os.Bundle;
 import android.webkit.WebView;

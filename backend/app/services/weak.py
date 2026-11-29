@@ -27,7 +27,7 @@ from app.services import topic_notes, vision
 from app.services.llm import LLMUnavailable, llm
 from app.services.syllabus import Chapter, Syllabus, Topic
 
-log = logging.getLogger("focs.weak")
+log = logging.getLogger("studymate.weak")
 
 MAX_FILES, MAX_PAGES, MAX_FILE_BYTES = 6, 6, 10 * 1024 * 1024
 CLEAR_AT = 0.7      # a re-check at 70% or better clears a weak spot…

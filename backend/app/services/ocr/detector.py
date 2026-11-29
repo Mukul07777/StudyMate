@@ -10,7 +10,7 @@ import logging
 import cv2
 import numpy as np
 
-log = logging.getLogger("focs.ocr")
+log = logging.getLogger("studymate.ocr")
 
 
 def order_boxes(boxes: list[np.ndarray]) -> list[np.ndarray]:

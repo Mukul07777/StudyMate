@@ -36,12 +36,12 @@ def test_the_report_counts_real_students_and_hides_small_groups(client):
             db.flush()
             made.append(u.id)
             db.add_all([WeakTopic(user_id=u.id, chapter_id=a, misses=2, checks=[]), WeakTopic(user_id=u.id, chapter_id=b, misses=1, checks=[])])
-        db.add(User(email="demo.focs.ev@example.com", full_name="Demo", hashed_pw="x", exam_target="jee", role="student"))
+        db.add(User(email="demo.studymate.ev@example.com", full_name="Demo", hashed_pw="x", exam_target="jee", role="student"))
         db.add(User(email="ev.mentor@school.in", full_name="Mentor", hashed_pw="x", exam_target="jee", role="mentor"))
         db.commit()
         lines, data = ev.report(db)
     text = "\n".join(lines)
-    assert data["students"]["total"] >= 6 and "demo.focs" not in text and "@" not in text  # no addresses, ever
+    assert data["students"]["total"] >= 6 and "demo.studymate" not in text and "@" not in text  # no addresses, ever
     assert data["silent_tracing"]["students_with_suspect"] >= 6
     assert any(name == "Electricity EV" and n >= 6 for name, _, n in data["silent_tracing"]["top_roots"])
     assert "Electricity EV (Class 10): " in text

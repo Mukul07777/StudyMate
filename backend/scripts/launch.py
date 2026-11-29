@@ -37,7 +37,7 @@ def port_free(port: int) -> bool:
             return False
 
 
-def focs_health(port: int, timeout: float = 1.0) -> dict | None:
+def studymate_health(port: int, timeout: float = 1.0) -> dict | None:
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=timeout) as r:
             data = json.loads(r.read())
@@ -64,7 +64,7 @@ def lan_addresses() -> list[str]:
 
 def open_when_ready(port: int, url: str) -> None:
     for _ in range(120):
-        health = focs_health(port)
+        health = studymate_health(port)
         if health:
             llm = health["llm"]
             print(f"\n  StudyMate is ready at {url}")
@@ -83,7 +83,7 @@ def open_when_ready(port: int, url: str) -> None:
 
 def main() -> None:
     preferred = int(os.environ.get("PORT") or settings.PORT)
-    running = focs_health(preferred)
+    running = studymate_health(preferred)
     if running and running.get("build") == fingerprint():
         url = f"http://localhost:{preferred}"
         print(f"  StudyMate is already running at {url} — opening it.")

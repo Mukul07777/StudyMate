@@ -49,7 +49,7 @@ without it.
 
 ## Where it comes from
 
-StudyMate builds on Focs, our earlier study platform. Added for this hackathon: **Speak & debate** and its
+StudyMate builds on our earlier study platform. Added for this hackathon: **Speak & debate** and its
 practice-mode debater, its section on the front page, and a start-up that needs no keys or `.env` file.
 Main files: `backend/app/services/debate.py`, `backend/app/api/debate.py`, `frontend/src/pages/Debate.tsx`,
 `frontend/src/lib/voiceChat.ts`, `backend/start.py`.

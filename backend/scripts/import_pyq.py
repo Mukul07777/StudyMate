@@ -511,7 +511,7 @@ def groq_room() -> int:
     for model in dict.fromkeys(_models(settings.LLM_MODEL)):
         try:
             r = httpx.post(settings.LLM_BASE_URL.rstrip("/") + "/chat/completions", timeout=30,
-                           headers={"Authorization": f"Bearer {settings.llm_api_key}", "User-Agent": "focs-bank-import"},
+                           headers={"Authorization": f"Bearer {settings.llm_api_key}", "User-Agent": "studymate-bank-import"},
                            json={"model": model, "messages": [{"role": "user", "content": "ok"}], "max_tokens": 1})
             left.append(int(r.headers.get("x-ratelimit-remaining-requests", 10 ** 6)))
         except (httpx.HTTPError, ValueError):
@@ -646,7 +646,7 @@ def main() -> None:
     args = ap.parse_args()
     background()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
-    for name in ("httpx", "focs.llm", "focs.ocr"):
+    for name in ("httpx", "studymate.llm", "studymate.ocr"):
         logging.getLogger(name).setLevel(logging.WARNING)
     files = pdfs(args.file)
     if not files:

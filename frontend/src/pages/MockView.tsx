@@ -159,7 +159,7 @@ function ReportDialog({ q, onClose }: { q: MockQuestion | null; onClose: () => v
 
 /** After the mock: the rough work drawn during the test, checked step by step (or written now, on the pad). */
 function ReviewWorking({ q, testId, yours, text }: { q: MockQuestion; testId: number; yours: string | null; text: { question: string; options?: string[] | null } }) {
-  const key = `focs-rough-${testId}`;
+  const key = `studymate-rough-${testId}`;
   const [work, setWork] = useState<WorkingCheck | null>(null);
   const [pad, setPad] = useState(false);
   const mcq = q.qtype === "mcq";

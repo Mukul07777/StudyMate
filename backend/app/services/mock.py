@@ -23,7 +23,7 @@ from app.services import usage
 from app.services.llm import llm
 from app.services.mock_patterns import PATTERNS, Pattern, bank_source, test_pattern
 
-log = logging.getLogger("focs.mock")
+log = logging.getLogger("studymate.mock")
 
 SUBMIT_GRACE = timedelta(seconds=45)  # network slack for the last autosave
 WEEK = timedelta(days=7)

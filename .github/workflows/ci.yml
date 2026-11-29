@@ -89,14 +89,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build
-        run: docker build -t focs .
+        run: docker build -t studymate .
       - name: Run (production settings, empty database) and wait until healthy
         run: |
-          docker run -d --name focs -p 8000:8000 -e ENV=production -e SECRET_KEY=ci-only-secret-key-that-is-long-enough-123 \
-            -e DATABASE_URL=sqlite:////data/focs.db -e STORAGE_DIR=/data/storage focs
+          docker run -d --name studymate -p 8000:8000 -e ENV=production -e SECRET_KEY=ci-only-secret-key-that-is-long-enough-123 \
+            -e DATABASE_URL=sqlite:////data/studymate.db -e STORAGE_DIR=/data/storage studymate
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8000/api/health && exit 0; sleep 3; done
-          docker logs focs; exit 1
+          docker logs studymate; exit 1
       - name: Runs as a non-root user and serves the web app
         run: |
-          test "$(docker exec focs id -u)" != "0"
+          test "$(docker exec studymate id -u)" != "0"
           curl -sf http://127.0.0.1:8000/ | grep -q '<div id="root">'

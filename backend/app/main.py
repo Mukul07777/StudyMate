@@ -35,7 +35,7 @@ from app.services.ocr import ocr_engine
 setup_logging()
 BUILD = fingerprint()  # what this process is running; the launcher compares it
 init_monitoring(BUILD)
-log = logging.getLogger("focs")
+log = logging.getLogger("studymate")
 
 
 def _below_normal_priority() -> None:

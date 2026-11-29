@@ -12,7 +12,7 @@ from email.message import EmailMessage
 
 from app.core.config import settings
 
-log = logging.getLogger("focs.mail")
+log = logging.getLogger("studymate.mail")
 
 
 def configured() -> bool:

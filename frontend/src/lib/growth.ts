@@ -1,7 +1,7 @@
 /** Growth links that survive the sign-up detour: an invite code (/signup?ref=…) and a class to join (/join/CODE),
     kept on this device until the new account can use them. */
-const REF = "focs-ref";
-const JOIN = "focs-join";
+const REF = "studymate-ref";
+const JOIN = "studymate-join";
 
 export function rememberRef(code: string | null) {
   if (code && /^[a-z0-9]{3,12}$/i.test(code)) localStorage.setItem(REF, code.toLowerCase());

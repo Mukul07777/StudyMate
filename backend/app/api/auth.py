@@ -257,7 +257,7 @@ def change_password(body: PasswordChange, db: Session = Depends(get_db), user: U
 def export_my_data(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     """Everything StudyMate stores about the student, as one JSON file."""
     return JSONResponse(account.export(db, user),
-                        headers={"Content-Disposition": 'attachment; filename="focs-my-data.json"'})
+                        headers={"Content-Disposition": 'attachment; filename="studymate-my-data.json"'})
 
 
 @router.post("/delete-account", status_code=204, dependencies=[Depends(limit("delete-account", 5))])

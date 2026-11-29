@@ -82,7 +82,7 @@ def main() -> None:
     args = ap.parse_args()
     background()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
-    for name in ("httpx", "focs.llm", "focs.bank"):
+    for name in ("httpx", "studymate.llm", "studymate.bank"):
         logging.getLogger(name).setLevel(logging.WARNING)
     init_db()
     if args.exam:

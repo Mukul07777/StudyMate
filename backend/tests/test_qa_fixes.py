@@ -1,4 +1,4 @@
-"""Fixes from the focs.in hard test of 27 October 2026."""
+"""Fixes from the live-site hard test of 27 October 2026."""
 from app.services import mock_patterns
 from app.services.mailer import greeting_name
 

@@ -25,7 +25,7 @@ from app.models.session import StudySession
 from app.models.user import User
 from app.services import gaps, ledger, pricing, traction, working
 
-log = logging.getLogger("focs.admin")
+log = logging.getLogger("studymate.admin")
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(require_admin)])
 public = APIRouter(prefix="/admin", tags=["admin"])  # just the sign-in
 

@@ -84,7 +84,7 @@ def test_traction_counts_retention_weekly_actives_and_growth_on_real_students_on
         before = traction.summary(db)
 
         def student(name, days_ago, **kw):
-            u = User(email=f"{name}@traction.focs-test.in", full_name=name, hashed_pw="x", exam_target="jee",
+            u = User(email=f"{name}@traction.studymate-test.in", full_name=name, hashed_pw="x", exam_target="jee",
                      created_at=now - timedelta(days=days_ago), **kw)
             db.add(u)
             db.flush()
@@ -93,7 +93,7 @@ def test_traction_counts_retention_weekly_actives_and_growth_on_real_students_on
         back = student("tr.back", 20)          # came back in week 1
         gone = student("tr.gone", 20)          # never came back
         loyal = student("tr.loyal", 40)        # came back in week 4, and studied today
-        student("tr.demo", 20, plan="pro").email = "demo.focs.tr@example.com"  # not a real student: never counted
+        student("tr.demo", 20, plan="pro").email = "demo.studymate.tr@example.com"  # not a real student: never counted
         friend = student("tr.friend", 2, referred_by=back.id)
         db.add_all([
             StudyDay(user_id=back.id, day=(now - timedelta(days=11)).date(), minutes=25),

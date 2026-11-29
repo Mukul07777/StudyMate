@@ -97,7 +97,7 @@ def test_college_email_code(client, monkeypatch):
     _apply(client, other)
     sent = []
     monkeypatch.setattr(settings, "SMTP_HOST", "smtp.test")
-    monkeypatch.setattr(settings, "SMTP_FROM", "focs@test")
+    monkeypatch.setattr(settings, "SMTP_FROM", "studymate@test")
     monkeypatch.setattr(mailer, "send", lambda to, subject, text, html=None: sent.append((to, text)) or True)
 
     assert client.post("/api/mentors/me/college-email", headers=mentor, json={"email": "nisha@gmail.com"}).status_code == 422

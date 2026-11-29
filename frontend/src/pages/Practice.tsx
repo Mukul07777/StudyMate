@@ -195,7 +195,7 @@ function Runner({ quiz, onDone }: { quiz: Quiz; onDone: (r: Result[], items: Ite
   const item = items[i];
   const answered = picked !== null || evaluation !== null;
   const [rough, setRough] = useState(false);  // rough work under the question, a page per question
-  const [roughKey] = useState(() => `focs-rough-practice-${Date.now()}`);  // this set's own pages
+  const [roughKey] = useState(() => `studymate-rough-practice-${Date.now()}`);  // this set's own pages
   // the rough page, read and checked (after answering), with the question it belongs to: a check still on its way
   // when the student moves on must not land under the next question
   const [work, setWork] = useState<{ check: WorkingCheck; at: number } | null>(null);

@@ -1,6 +1,6 @@
 """Train StudyMateOCR on synthetic lecture-board lines.
 
-    python -m focs_ocr.train --steps 30000 --batch 96
+    python -m studymate_ocr.train --steps 30000 --batch 96
 
 Checkpoints and metrics land in ml/runs/<name>/. At the end the best checkpoint is exported
 to ONNX and copied into backend/app/assets/ocr/ where the API picks it up.
@@ -25,7 +25,7 @@ from .model import StudyMateOCRNet
 
 ML_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = ML_ROOT.parent
-DB_PATH = REPO_ROOT / "backend" / "focs.db"
+DB_PATH = REPO_ROOT / "backend" / "studymate.db"
 
 
 def worker_init(_):
@@ -74,7 +74,7 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--val-size", type=int, default=2000)
     ap.add_argument("--eval-every", type=int, default=1000)
-    ap.add_argument("--name", default="focsocr-v1")
+    ap.add_argument("--name", default="studymateocr-v1")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--no-export", action="store_true")
     args = ap.parse_args()

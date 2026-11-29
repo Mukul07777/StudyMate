@@ -1,4 +1,4 @@
-"""Invite links: a student's own link (focs.in/signup?ref=<code>) and how many friends joined through it.
+"""Invite links: a student's own link (<your-site>/signup?ref=<code>) and how many friends joined through it.
 
 The code is the inviter's id, scrambled so it isn't a plain counter of accounts. Nothing is promised to anyone for
 inviting (no free access or credit): the link only says who brought whom, so growth can be traced to the students

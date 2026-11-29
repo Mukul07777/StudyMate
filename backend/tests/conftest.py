@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 
 # Isolated database/storage and no LLM, set before the app is imported.
-_TMP = Path(tempfile.mkdtemp(prefix="focs-test-"))
-# FOCS_TEST_DATABASE_URL runs the suite against a real Postgres (must be an empty database)
-os.environ["DATABASE_URL"] = os.environ.get("FOCS_TEST_DATABASE_URL") or f"sqlite:///{(_TMP / 'test.db').as_posix()}"
+_TMP = Path(tempfile.mkdtemp(prefix="studymate-test-"))
+# STUDYMATE_TEST_DATABASE_URL runs the suite against a real Postgres (must be an empty database)
+os.environ["DATABASE_URL"] = os.environ.get("STUDYMATE_TEST_DATABASE_URL") or f"sqlite:///{(_TMP / 'test.db').as_posix()}"
 os.environ["STORAGE_DIR"] = str(_TMP / "storage")
 os.environ["GROQ_API_KEY"] = ""
 os.environ["SENTRY_DSN"] = ""  # tests never send error reports

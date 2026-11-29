@@ -16,7 +16,7 @@ from app.services import ai
 from app.services.ai import MOTHER_TONGUES, _exam, language_rule
 from app.services.llm import LLMUnavailable, fix_latex, llm, restore_backslashes
 
-log = logging.getLogger("focs.translate")
+log = logging.getLogger("studymate.translate")
 
 _FORMULA = re.compile(r"\$\$.+?\$\$|\$[^$\n]+?\$", re.S)
 _NUMBER = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?![\w])")

@@ -26,7 +26,7 @@ from app.models.mock import BankQuestion
 from app.services.llm import LLMUnavailable, llm, next_free_in
 from app.services.mock_patterns import chapter_targets, chapters_of
 
-log = logging.getLogger("focs.bank")
+log = logging.getLogger("studymate.bank")
 
 SEED_FILE = BACKEND_DIR / "app" / "assets" / "bank" / "jee_main.json"
 RETIRE_AFTER_REPORTS = 2

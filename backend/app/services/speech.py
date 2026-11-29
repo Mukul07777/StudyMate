@@ -15,7 +15,7 @@ from app.core.config import settings
 from app.services import ledger
 from app.services.llm import LLMUnavailable, ensure_budget, llm
 
-log = logging.getLogger("focs.speech")
+log = logging.getLogger("studymate.speech")
 
 MAX_AUDIO_BYTES = 8 * 1024 * 1024  # ~4 minutes of browser-recorded speech
 LANGUAGES = {"en", "hi", "mr", "bn", "ta", "te", "gu"}  # else let the model detect it (Hinglish switches mid-sentence)

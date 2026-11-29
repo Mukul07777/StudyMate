@@ -205,7 +205,7 @@ def export_markdown(session_id: int, db: Session = Depends(get_db), user: User =
         stamp = f"{n.captured_at:%H:%M}" if n.captured_at else ""
         parts += [f"### {i}. {n.topic or 'Board'}  <small>{stamp}</small>", n.ai_notes or ""]
     md = "\n\n".join(p for p in parts if p)
-    safe = "".join(ch if ch.isalnum() or ch in " -_" else "_" for ch in title).strip()[:60] or "focs-notes"
+    safe = "".join(ch if ch.isalnum() or ch in " -_" else "_" for ch in title).strip()[:60] or "studymate-notes"
     return PlainTextResponse(md, media_type="text/markdown; charset=utf-8",
                              headers={"Content-Disposition": f'attachment; filename="{safe}.md"'})
 

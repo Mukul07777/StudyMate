@@ -3,7 +3,7 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 import { LogoMark } from "@/components/common";
 import { reportError } from "@/lib/monitoring";
 
-const RELOADED_KEY = "focs-chunk-reload";
+const RELOADED_KEY = "studymate-chunk-reload";
 
 /** After a new deploy, lazily loaded pages from the old build no longer exist on the server. */
 function isStaleChunk(error: Error) {
