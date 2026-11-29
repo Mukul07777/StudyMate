@@ -359,12 +359,12 @@ function TwoSides() {
 }
 
 const LEDE = "A lecture moves at the teacher's speed, in the teacher's language. StudyMate carries the board to the student, at their pace and in their language, and carries the student's confusion back to the teacher, pinned to the exact board.";
-const HERO_LEDE = "Speak your long answer and StudyMate argues back until the idea holds up. It also watches the board with you: it reads it with its own OCR model, writes exam-ready notes, quizzes you the moment the topic changes, and turns every lecture into flashcards that remember what you forget.";
+const HERO_LEDE = "StudyMate watches the board with you. It reads it with its own OCR model, writes exam-ready notes, quizzes you the moment the topic changes, and turns every lecture into flashcards that remember what you forget.";
 
 /* ---------------------------------------------------------------- header */
 const SECTIONS = BRIDGE
   ? [{ id: "bridge", label: "The bridge" }, { id: "features", label: "Features" }, { id: "how", label: "How it works" }, { id: "faq", label: "FAQ" }]
-  : [{ id: "speak", label: "Debate" }, { id: "bridge", label: "The bridge" }, { id: "features", label: "Features" }, { id: "how", label: "How it works" }, { id: "pricing", label: "Pricing" }];
+  : [{ id: "top", label: "Home" }, { id: "bridge", label: "The bridge" }, { id: "features", label: "Features" }, { id: "how", label: "How it works" }, { id: "pricing", label: "Pricing" }];
 
 /** The thin black strip above everything ("FREE DELIVERY ON ORDERS…"). */
 function TopStrip() {
@@ -424,7 +424,7 @@ function LandingHeader({ cta }: { cta: string }) {
           centred, the actions */}
       <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
         <div ref={ink} aria-hidden className="scroll-ink !top-auto bottom-[-1px]" style={{ transform: "scaleX(0)" }} />
-        <nav aria-label="Sections" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Sections" className="hidden items-center gap-5 whitespace-nowrap xl:flex 2xl:gap-7">
           {SECTIONS.map((s) => (
             <a key={s.id} href={`#${s.id}`} aria-current={active === s.id ? "true" : undefined}
               className={cn("nav-chip", active === s.id && "nav-chip-on")}>{s.label}</a>
@@ -470,12 +470,12 @@ function Hero({ cta }: { cta: string }) {
     <section className="relative isolate overflow-hidden">
       <div className="mx-auto max-w-[1400px] px-5 pt-10 sm:px-8 sm:pt-14">
         <div className="flex items-start justify-between gap-8">
-          <motion.div {...rise()} className="max-w-[21rem]">
+          <motion.div {...rise()} className="max-w-[24rem]">
             <h1 className="caps text-[12.5px] font-medium leading-[2] tracking-[0.3em] text-fg">
-              {BRIDGE ? BRIDGE_LINE : ROOTS ? ROOTS_LINE : "Speak it. Defend it. Understand it."}
+              {BRIDGE ? BRIDGE_LINE : ROOTS ? ROOTS_LINE : "Every lecture, understood."}
             </h1>
             <span aria-hidden className="mt-3 block h-px w-10 bg-fg" />
-            <p className="mt-6 text-[14px] leading-relaxed text-fg-soft">{BRIDGE ? LEDE : ROOTS ? ROOTS_LEDE : HERO_LEDE}</p>
+            <p className="mt-6 max-w-[21rem] text-[14px] leading-relaxed text-fg-soft">{BRIDGE ? LEDE : ROOTS ? ROOTS_LEDE : HERO_LEDE}</p>
           </motion.div>
           <motion.div {...rise(0.1)} className="hidden shrink-0 text-right sm:block">
             <div className="caps text-[11px] font-medium leading-[2] tracking-[0.3em] text-fg">{ROOTS ? <>New<br />Check my working<br />With Gemini</> : <>New<br />StudyMateOCR<br />Real boards</>}</div>
@@ -485,14 +485,13 @@ function Hero({ cta }: { cta: string }) {
 
         {/* the name set huge and whole, nothing laid over it */}
         <motion.div aria-hidden {...rise(0.05)}
-          className="mt-10 select-none text-center font-display text-[14.5vw] font-medium uppercase leading-[0.8] tracking-[-0.035em] text-fg sm:mt-8 lg:text-[min(14.5vw,220px)]">
+          className="mt-10 select-none text-center font-display text-[16vw] font-medium uppercase leading-[0.8] tracking-[-0.035em] text-fg sm:mt-8 lg:text-[min(16.5vw,250px)]">
           StudyMate
         </motion.div>
 
         <div className="flex flex-col gap-6 pt-10 sm:flex-row sm:items-end sm:justify-between sm:pt-12">
           <motion.div {...rise(0.2)} className="flex flex-wrap items-center gap-6">
-            <Link to="/debate"><Button variant="primary" size="lg"><Mic className="h-4 w-4" />Start speaking</Button></Link>
-            <Link to={cta}><Button variant="secondary" size="lg">{BRIDGE ? "Try it on a lecture" : ROOTS ? "Find my real gap" : "Start free"}</Button></Link>
+            <Link to={cta}><Button variant="primary" size="lg">{BRIDGE ? "Try it on a lecture" : ROOTS ? "Find my real gap" : "Start free"}</Button></Link>
             <a href="#how" className="link-line inline-flex min-h-11 items-center">See how it works</a>
           </motion.div>
           <motion.div {...rise(0.25)} className="max-w-[16rem] sm:text-right">

@@ -16,7 +16,7 @@ The first build takes several minutes.
 
 ## Speak & debate (the main feature)
 
-Press **Start speaking** on the front page, or open <http://localhost:3000/debate>.
+On the front page, scroll to **Speak & debate** and press **Start speaking**, or open <http://localhost:3000/debate>.
 
 1. Pick a question, or speak your own.
 2. Say your long answer.
@@ -50,7 +50,7 @@ without it.
 ## Where it comes from
 
 StudyMate builds on Focs, our earlier study platform. Added for this hackathon: **Speak & debate** and its
-practice-mode debater, the voice-first entry on the front page, and a start-up that needs no keys or `.env` file.
+practice-mode debater, its section on the front page, and a start-up that needs no keys or `.env` file.
 Main files: `backend/app/services/debate.py`, `backend/app/api/debate.py`, `frontend/src/pages/Debate.tsx`,
 `frontend/src/lib/voiceChat.ts`, `backend/start.py`.
 
