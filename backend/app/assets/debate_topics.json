@@ -1,0 +1,932 @@
+{
+ "topics": [
+  {
+   "id": "horse-cart",
+   "subject": "Physics",
+   "question": "A horse pulls a cart. The cart pulls back on the horse just as hard. So why does the cart move at all?",
+   "points": [
+    {
+     "id": "equal-opposite",
+     "label": "Action and reaction are equal and opposite",
+     "any": [
+      [
+       "equal",
+       "opposite"
+      ],
+      [
+       "third law"
+      ],
+      [
+       "action",
+       "reaction"
+      ],
+      [
+       "barabar",
+       "ulti"
+      ],
+      [
+       "बराबर",
+       "विपरीत"
+      ]
+     ],
+     "ask": "You haven't said what Newton's third law actually claims. How do the two pulls compare in size and direction?",
+     "explain": "The two forces in a third-law pair are equal in size and opposite in direction."
+    },
+    {
+     "id": "different-bodies",
+     "label": "The two forces act on different bodies",
+     "any": [
+      [
+       "different",
+       "bod"
+      ],
+      [
+       "different",
+       "object"
+      ],
+      [
+       "two",
+       "object"
+      ],
+      [
+       "two",
+       "bod"
+      ],
+      [
+       "not cancel"
+      ],
+      [
+       "don t cancel"
+      ],
+      [
+       "cannot cancel"
+      ],
+      [
+       "alag"
+      ],
+      [
+       "अलग"
+      ]
+     ],
+     "ask": "If the two pulls are equal and opposite, I say they cancel and nothing can ever move. Why am I wrong?",
+     "explain": "They act on different bodies (one on the cart, one on the horse), so they never cancel each other."
+    },
+    {
+     "id": "ground-friction",
+     "label": "The ground pushes the horse forward",
+     "any": [
+      [
+       "ground",
+       "push"
+      ],
+      [
+       "friction",
+       "horse"
+      ],
+      [
+       "friction",
+       "hoo"
+      ],
+      [
+       "friction",
+       "feet"
+      ],
+      [
+       "friction",
+       "ground"
+      ],
+      [
+       "zameen"
+      ],
+      [
+       "ज़मीन"
+      ],
+      [
+       "जमीन"
+      ]
+     ],
+     "ask": "Put the horse on perfectly smooth ice. Will the cart still move? What is pushing the horse forward on a road?",
+     "explain": "The horse pushes the ground backward, and friction from the ground pushes the horse forward."
+    },
+    {
+     "id": "net-force",
+     "label": "Motion depends on the net force on one body",
+     "any": [
+      [
+       "net force"
+      ],
+      [
+       "unbalanced"
+      ],
+      [
+       "resultant"
+      ],
+      [
+       "greater",
+       "friction"
+      ],
+      [
+       "more",
+       "friction"
+      ],
+      [
+       "overcome"
+      ]
+     ],
+     "ask": "Look only at the cart. Which forces act on it, and what has to be true for it to speed up?",
+     "explain": "The cart speeds up when the horse's pull on it is larger than the friction on it: a non-zero net force."
+    }
+   ],
+   "pushbacks": [
+    "When the cart moves at a steady speed, is the horse's pull still bigger than friction? Defend your answer.",
+    "Give me another everyday example where the same idea works, and name both forces in the pair."
+   ]
+  },
+  {
+   "id": "seasons",
+   "subject": "Geography",
+   "question": "Why do we have summer and winter?",
+   "points": [
+    {
+     "id": "tilt",
+     "label": "The Earth's axis is tilted",
+     "any": [
+      [
+       "tilt"
+      ],
+      [
+       "inclin"
+      ],
+      [
+       "axis",
+       "angle"
+      ],
+      [
+       "jhuk"
+      ],
+      [
+       "झुक"
+      ]
+     ],
+     "ask": "What is special about the Earth's axis? Without it, would we have seasons at all?",
+     "explain": "The Earth's axis is tilted by about 23.5 degrees."
+    },
+    {
+     "id": "orbit",
+     "label": "The Earth goes round the Sun",
+     "any": [
+      [
+       "orbit"
+      ],
+      [
+       "revol"
+      ],
+      [
+       "around the sun"
+      ],
+      [
+       "round the sun"
+      ],
+      [
+       "chakkar"
+      ],
+      [
+       "परिक्रमा"
+      ],
+      [
+       "चक्कर"
+      ]
+     ],
+     "ask": "A tilted Earth that stayed in one place would not change seasons. What changes over the year?",
+     "explain": "As the Earth orbits the Sun, each hemisphere takes turns leaning towards it."
+    },
+    {
+     "id": "angle",
+     "label": "Sunlight strikes more directly in summer",
+     "any": [
+      [
+       "direct"
+      ],
+      [
+       "slant"
+      ],
+      [
+       "angle",
+       "ray"
+      ],
+      [
+       "angle",
+       "sunlight"
+      ],
+      [
+       "perpendicular"
+      ],
+      [
+       "concentrat"
+      ],
+      [
+       "seedh"
+      ],
+      [
+       "सीधी"
+      ],
+      [
+       "तिरछी"
+      ]
+     ],
+     "ask": "Why should leaning towards the Sun make a place hotter? What happens to the sunlight itself?",
+     "explain": "More direct rays put more energy on each square metre than slanting rays."
+    },
+    {
+     "id": "day-length",
+     "label": "Days are longer in summer",
+     "any": [
+      [
+       "longer",
+       "day"
+      ],
+      [
+       "day",
+       "long"
+      ],
+      [
+       "day length"
+      ],
+      [
+       "more hours"
+      ],
+      [
+       "din",
+       "lamb"
+      ],
+      [
+       "बड़े"
+      ],
+      [
+       "लंबे"
+      ]
+     ],
+     "ask": "Apart from the angle of the rays, what else is different about a June day and a December day in Delhi?",
+     "explain": "Summer days are longer, so the ground has more time to heat up."
+    }
+   ],
+   "pushbacks": [
+    "Many people say summer comes when the Earth is nearer the Sun. The Earth is actually nearest in early January. How does your explanation survive that?",
+    "What season is Australia having in June, and why does your answer require that?"
+   ]
+  },
+  {
+   "id": "photosynthesis",
+   "subject": "Biology",
+   "question": "How do plants make their food, and why does that matter to us?",
+   "points": [
+    {
+     "id": "inputs",
+     "label": "Uses carbon dioxide and water",
+     "any": [
+      [
+       "carbon dioxide",
+       "water"
+      ],
+      [
+       "co2",
+       "water"
+      ],
+      [
+       "carbon dioxide",
+       "paani"
+      ],
+      [
+       "कार्बन",
+       "पानी"
+      ],
+      [
+       "कार्बन",
+       "जल"
+      ]
+     ],
+     "ask": "Food can't come from nothing. What raw materials does the plant take in, and from where?",
+     "explain": "Carbon dioxide from the air and water from the soil are the raw materials."
+    },
+    {
+     "id": "light",
+     "label": "Chlorophyll captures light energy",
+     "any": [
+      [
+       "chlorophyll"
+      ],
+      [
+       "sunlight"
+      ],
+      [
+       "light energy"
+      ],
+      [
+       "सूर्य"
+      ],
+      [
+       "प्रकाश"
+      ],
+      [
+       "धूप"
+      ]
+     ],
+     "ask": "Where does the energy for this come from, and what in the leaf catches it?",
+     "explain": "Chlorophyll in the leaves captures light energy."
+    },
+    {
+     "id": "products",
+     "label": "Makes glucose and releases oxygen",
+     "any": [
+      [
+       "glucose",
+       "oxygen"
+      ],
+      [
+       "sugar",
+       "oxygen"
+      ],
+      [
+       "starch",
+       "oxygen"
+      ],
+      [
+       "ग्लूकोज",
+       "ऑक्सीजन"
+      ]
+     ],
+     "ask": "So what exactly comes out at the end? Name everything the plant produces.",
+     "explain": "The plant makes glucose (stored as starch) and gives out oxygen."
+    },
+    {
+     "id": "matters",
+     "label": "Supplies food chains and oxygen",
+     "any": [
+      [
+       "food chain"
+      ],
+      [
+       "we breathe"
+      ],
+      [
+       "we eat"
+      ],
+      [
+       "animals",
+       "eat"
+      ],
+      [
+       "depend"
+      ],
+      [
+       "survive"
+      ],
+      [
+       "saans"
+      ],
+      [
+       "सांस"
+      ]
+     ],
+     "ask": "Suppose it stopped tomorrow. Why should a person who never touches a plant care?",
+     "explain": "Almost all food chains start with it, and it supplies the oxygen we breathe."
+    }
+   ],
+   "pushbacks": [
+    "A seed grows into a huge tree. I say most of that wood came out of the soil. Prove me wrong.",
+    "Does a plant stop respiring while it photosynthesises? Take a side and defend it."
+   ]
+  },
+  {
+   "id": "sweating",
+   "subject": "Science",
+   "question": "Why does sweating cool your body down?",
+   "points": [
+    {
+     "id": "evaporation",
+     "label": "Sweat evaporates",
+     "any": [
+      [
+       "evaporat"
+      ],
+      [
+       "vapo"
+      ],
+      [
+       "वाष्प"
+      ],
+      [
+       "भाप"
+      ]
+     ],
+     "ask": "Sweat is water at about body temperature. What has to happen to it before you feel any cooling?",
+     "explain": "Cooling comes from the sweat evaporating, not just from being wet."
+    },
+    {
+     "id": "takes-heat",
+     "label": "Evaporation takes heat from the skin",
+     "any": [
+      [
+       "heat",
+       "skin"
+      ],
+      [
+       "heat",
+       "body"
+      ],
+      [
+       "latent"
+      ],
+      [
+       "absorb",
+       "heat"
+      ],
+      [
+       "takes",
+       "heat"
+      ],
+      [
+       "garmi"
+      ],
+      [
+       "गर्मी"
+      ],
+      [
+       "ऊष्मा"
+      ]
+     ],
+     "ask": "Turning liquid into vapour costs energy. Who pays for it?",
+     "explain": "The energy needed to evaporate (latent heat) is drawn from your skin."
+    },
+    {
+     "id": "fast-molecules",
+     "label": "The fastest molecules escape first",
+     "any": [
+      [
+       "fast",
+       "molecule"
+      ],
+      [
+       "energetic"
+      ],
+      [
+       "kinetic"
+      ],
+      [
+       "molecule",
+       "escape"
+      ],
+      [
+       "particle",
+       "escape"
+      ]
+     ],
+     "ask": "Explain it with molecules. Which ones leave, and what happens to those left behind?",
+     "explain": "Faster molecules escape, so the average energy of those left behind falls."
+    },
+    {
+     "id": "humidity",
+     "label": "Humid air slows the cooling",
+     "any": [
+      [
+       "humid"
+      ],
+      [
+       "moist air"
+      ],
+      [
+       "monsoon"
+      ],
+      [
+       "damp"
+      ],
+      [
+       "नमी"
+      ]
+     ],
+     "ask": "You sweat a lot in Mumbai in July and still feel hot. Does that break your explanation?",
+     "explain": "In humid air sweat evaporates slowly, so it cools you much less."
+    }
+   ],
+   "pushbacks": [
+    "A fan doesn't make the air colder. Why does it still make you feel cooler?",
+    "Why does a clay pot keep water cool when a steel pot doesn't?"
+   ]
+  },
+  {
+   "id": "onion-prices",
+   "subject": "Economics",
+   "question": "Why do onion prices shoot up after a bad harvest?",
+   "points": [
+    {
+     "id": "supply",
+     "label": "Supply falls",
+     "any": [
+      [
+       "supply"
+      ],
+      [
+       "less onion"
+      ],
+      [
+       "fewer onion"
+      ],
+      [
+       "shortage"
+      ],
+      [
+       "production",
+       "fall"
+      ],
+      [
+       "kam"
+      ],
+      [
+       "कमी"
+      ],
+      [
+       "आपूर्ति"
+      ]
+     ],
+     "ask": "Start at the farm. What has changed in the market after the bad harvest?",
+     "explain": "A bad harvest reduces the supply reaching the market."
+    },
+    {
+     "id": "demand",
+     "label": "Demand barely changes",
+     "any": [
+      [
+       "demand"
+      ],
+      [
+       "necessity"
+      ],
+      [
+       "essential"
+      ],
+      [
+       "still need"
+      ],
+      [
+       "still buy"
+      ],
+      [
+       "inelastic"
+      ],
+      [
+       "मांग"
+      ],
+      [
+       "माँग"
+      ]
+     ],
+     "ask": "If onions get costly, why don't people just stop buying them?",
+     "explain": "Onions are an everyday essential, so demand stays nearly the same (inelastic)."
+    },
+    {
+     "id": "competition",
+     "label": "Buyers compete for the smaller stock",
+     "any": [
+      [
+       "compet"
+      ],
+      [
+       "willing to pay"
+      ],
+      [
+       "pay more"
+      ],
+      [
+       "bid"
+      ],
+      [
+       "demand",
+       "more than"
+      ],
+      [
+       "exceed"
+      ]
+     ],
+     "ask": "Fewer onions is not yet a higher price. Who pushes the price up, and how?",
+     "explain": "When demand exceeds supply, buyers compete and are willing to pay more."
+    },
+    {
+     "id": "remedy",
+     "label": "What can bring the price down",
+     "any": [
+      [
+       "import"
+      ],
+      [
+       "storage"
+      ],
+      [
+       "buffer"
+      ],
+      [
+       "export ban"
+      ],
+      [
+       "stop export"
+      ],
+      [
+       "hoard"
+      ],
+      [
+       "भंडार"
+      ],
+      [
+       "आयात"
+      ]
+     ],
+     "ask": "You've explained the rise. What could anyone actually do to stop it?",
+     "explain": "Imports, buffer stocks, better storage, export limits and action on hoarding can ease it."
+    }
+   ],
+   "pushbacks": [
+    "I'd simply have the government fix a low price. Problem solved. Argue against me.",
+    "Who gains from the high price: the farmer, or somebody in between? Defend your view."
+   ]
+  },
+  {
+   "id": "ai-homework",
+   "subject": "Debate",
+   "question": "Should students be allowed to use AI for homework? Take a side.",
+   "points": [
+    {
+     "id": "benefit",
+     "label": "Gives a benefit and why it matters",
+     "any": [
+      [
+       "help"
+      ],
+      [
+       "understand"
+      ],
+      [
+       "explain"
+      ],
+      [
+       "learn faster"
+      ],
+      [
+       "benefit"
+      ],
+      [
+       "tutor"
+      ],
+      [
+       "मदद"
+      ]
+     ],
+     "ask": "What does a student actually gain from it? Give me something a textbook can't do.",
+     "explain": "A strong answer names a concrete benefit."
+    },
+    {
+     "id": "risk",
+     "label": "Faces the strongest risk",
+     "any": [
+      [
+       "copy"
+      ],
+      [
+       "cheat"
+      ],
+      [
+       "depend"
+      ],
+      [
+       "lazy"
+      ],
+      [
+       "not learn"
+      ],
+      [
+       "wrong answer"
+      ],
+      [
+       "mistake"
+      ],
+      [
+       "नकल"
+      ]
+     ],
+     "ask": "You're ignoring the obvious danger. What is the worst thing that happens if everyone uses it?",
+     "explain": "A strong answer faces the best argument against itself."
+    },
+    {
+     "id": "fairness",
+     "label": "Considers fairness and access",
+     "any": [
+      [
+       "fair"
+      ],
+      [
+       "access"
+      ],
+      [
+       "afford"
+      ],
+      [
+       "internet"
+      ],
+      [
+       "poor"
+      ],
+      [
+       "rural"
+      ],
+      [
+       "village"
+      ],
+      [
+       "phone"
+      ],
+      [
+       "बराबरी"
+      ]
+     ],
+     "ask": "What about a student with no smartphone or a weak connection? Is your position fair to them?",
+     "explain": "Who can and cannot use it changes whether a rule is fair."
+    },
+    {
+     "id": "rule",
+     "label": "Proposes a clear rule or condition",
+     "any": [
+      [
+       "should",
+       "only"
+      ],
+      [
+       "allowed",
+       "if"
+      ],
+      [
+       "rule"
+      ],
+      [
+       "limit"
+      ],
+      [
+       "condition"
+      ],
+      [
+       "as long as"
+      ],
+      [
+       "guideline"
+      ]
+     ],
+     "ask": "Turn your opinion into one rule a teacher could apply tomorrow. What is it?",
+     "explain": "A position is stronger when it says exactly what is and isn't allowed."
+    }
+   ],
+   "pushbacks": [
+    "Calculators were once feared too. Why is this any different?",
+    "A teacher can't tell who used it. Doesn't that make any rule you propose useless?"
+   ]
+  }
+ ],
+ "own": {
+  "points": [
+   {
+    "id": "meaning",
+    "label": "Says what the key term means",
+    "any": [
+     [
+      "means"
+     ],
+     [
+      "is called"
+     ],
+     [
+      "defined"
+     ],
+     [
+      "refers"
+     ],
+     [
+      "is a"
+     ],
+     [
+      "is the"
+     ],
+     [
+      "matlab"
+     ],
+     [
+      "मतलब"
+     ],
+     [
+      "अर्थ"
+     ]
+    ],
+    "ask": "Before we argue, what do you mean by the main term? Define it in one or two sentences.",
+    "explain": "Open by defining the main term."
+   },
+   {
+    "id": "reason",
+    "label": "Gives a reason",
+    "any": [
+     [
+      "because"
+     ],
+     [
+      "since"
+     ],
+     [
+      "due to"
+     ],
+     [
+      "therefore"
+     ],
+     [
+      "as a result"
+     ],
+     [
+      "kyunki"
+     ],
+     [
+      "क्योंकि"
+     ],
+     [
+      "इसलिए"
+     ]
+    ],
+    "ask": "You've told me what, not why. Give me the reason, starting with the word because.",
+    "explain": "Every claim needs a reason."
+   },
+   {
+    "id": "example",
+    "label": "Gives an example",
+    "any": [
+     [
+      "for example"
+     ],
+     [
+      "for instance"
+     ],
+     [
+      "such as"
+     ],
+     [
+      "suppose"
+     ],
+     [
+      "imagine"
+     ],
+     [
+      "jaise"
+     ],
+     [
+      "जैसे"
+     ],
+     [
+      "उदाहरण"
+     ]
+    ],
+    "ask": "I don't believe it yet. Show me one real example.",
+    "explain": "A concrete example shows you can apply the idea."
+   },
+   {
+    "id": "limit",
+    "label": "Answers the other side",
+    "any": [
+     [
+      "however"
+     ],
+     [
+      "but"
+     ],
+     [
+      "although"
+     ],
+     [
+      "unless"
+     ],
+     [
+      "except"
+     ],
+     [
+      "on the other hand"
+     ],
+     [
+      "lekin"
+     ],
+     [
+      "लेकिन"
+     ],
+     [
+      "परंतु"
+     ]
+    ],
+    "ask": "When would your answer not be true? Name one exception or counter-argument and deal with it.",
+    "explain": "Strong answers handle an exception or counter-argument."
+   }
+  ],
+  "pushbacks": [
+   "Explain your main point as if I were ten years old.",
+   "What is the strongest thing someone could say against you, and what is your reply?"
+  ]
+ }
+}
