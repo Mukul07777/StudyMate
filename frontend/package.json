@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
+    "test:voice": "esbuild scripts/voice.test.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/voice.test.mjs --log-level=warning && node node_modules/.cache/voice.test.mjs",
     "test:math": "esbuild scripts/math.test.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/math.test.mjs --log-level=warning && node node_modules/.cache/math.test.mjs",
     "preview": "vite preview",
     "test:a11y": "node scripts/a11y.mjs"

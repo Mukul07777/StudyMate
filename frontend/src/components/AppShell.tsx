@@ -25,7 +25,7 @@ import { useT } from "@/lib/i18n";
 
 const NAV = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, end: true },
-  { to: "/app/debate", label: "Speak & debate", icon: Mic },
+  { to: "/app/debate", label: "Debate", icon: Mic },
   { to: "/app/plan", label: "My plan", icon: Route },
   { to: "/app/prep", label: "Prep Hub", icon: GraduationCap },
   { to: "/app/studio", label: "Live lecture", icon: Radio },
@@ -130,6 +130,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 {to === "/app/flashcards" && !!stats?.due && (
                   <span className="nav-count relative rounded-full bg-accent-soft px-1.5 text-[11px] font-semibold text-accent">{stats.due}</span>
                 )}
+                {to === "/app/debate" && <span className="nav-count relative rounded-full bg-accent-soft px-1.5 text-[11px] font-semibold text-accent">Voice</span>}
                 {to === "/app/studio" && active && <span className="live-dot" />}
               </>
             )}

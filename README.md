@@ -34,6 +34,16 @@ Say "that's my answer" to send a turn. No account is needed.
 
 Practice mode matches words. It shows which ideas you mentioned, **not** whether your claims are correct.
 
+## Study by voice (sign up first)
+
+- **Practice and mock tests:** press **Answer by voice**, then say "option B", "sure" or "not sure", "next",
+  "previous", "mark for review", "read the question", "submit the test" and "yes submit". For number questions, say the number.
+- **During a lecture:** turn on **Say "Hey StudyMate"**. Say "Hey StudyMate" or "Stop StudyMate", ask your doubt, hear the
+  answer, then say "continue". A YouTube lecture added by link pauses by itself; a video in another tab has to be paused
+  there. Plain "stop" is ignored on purpose, because lectures say it often. Use headphones.
+  Without an AI key the answer comes from your lecture notes only.
+- Commands are rules on the browser's speech recognition. They need Chrome and internet.
+
 ## The rest of StudyMate
 
 The front page shows everything; sign up to use:

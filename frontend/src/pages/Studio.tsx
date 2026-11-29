@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Companion, type FocusNote } from "@/components/Companion";
+import { HeyStudyMate } from "@/components/HeyStudyMate";
 import { LiveQuizDialog, MiniPanel, usePipWindow, type LiveQuestion } from "@/components/LiveQuiz";
 import { Lightbox } from "@/components/common";
 import { FocusBar, FocusButton, NotesSheet, useLectureFocus, useUnseen } from "@/components/LectureFocus";
@@ -921,6 +922,8 @@ function LiveStudio({ session: initial, capture: initialCapture, onEnded, onPhot
           <Button variant="danger" onClick={() => setConfirmEnd(true)} icon={<CircleStop className="h-4 w-4" />}>{t("End lecture")}</Button>
         </div>
       </div>
+
+      <HeyStudyMate sessionId={session.id} />
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="space-y-4">

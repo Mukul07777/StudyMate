@@ -359,7 +359,7 @@ function TwoSides() {
 }
 
 const LEDE = "A lecture moves at the teacher's speed, in the teacher's language. StudyMate carries the board to the student, at their pace and in their language, and carries the student's confusion back to the teacher, pinned to the exact board.";
-const HERO_LEDE = "StudyMate watches the board with you. It reads it with its own OCR model, writes exam-ready notes, quizzes you the moment the topic changes, and turns every lecture into flashcards that remember what you forget.";
+const HERO_LEDE = "Study by talking: debate your answers, take tests by voice, and say \u201cHey StudyMate\u201d to clear a doubt mid-lecture. StudyMate reads the board with its own OCR model, writes exam-ready notes, quizzes you the moment the topic changes, and turns every lecture into flashcards that remember what you forget.";
 
 /* ---------------------------------------------------------------- header */
 const SECTIONS = BRIDGE
@@ -478,7 +478,7 @@ function Hero({ cta }: { cta: string }) {
             <p className="mt-6 max-w-[21rem] text-[14px] leading-relaxed text-fg-soft">{BRIDGE ? LEDE : ROOTS ? ROOTS_LEDE : HERO_LEDE}</p>
           </motion.div>
           <motion.div {...rise(0.1)} className="hidden shrink-0 text-right sm:block">
-            <div className="caps text-[11px] font-medium leading-[2] tracking-[0.3em] text-fg">{ROOTS ? <>New<br />Check my working<br />With Gemini</> : <>New<br />StudyMateOCR<br />Real boards</>}</div>
+            <div className="caps text-[11px] font-medium leading-[2] tracking-[0.3em] text-fg">{ROOTS ? <>New<br />Check my working<br />With Gemini</> : <>New<br />Speak &amp; debate<br />Hey StudyMate</>}</div>
             <span aria-hidden className="ml-auto mt-3 block h-px w-10 bg-fg" />
           </motion.div>
         </div>
@@ -491,7 +491,8 @@ function Hero({ cta }: { cta: string }) {
 
         <div className="flex flex-col gap-6 pt-10 sm:flex-row sm:items-end sm:justify-between sm:pt-12">
           <motion.div {...rise(0.2)} className="flex flex-wrap items-center gap-6">
-            <Link to={cta}><Button variant="primary" size="lg">{BRIDGE ? "Try it on a lecture" : ROOTS ? "Find my real gap" : "Start free"}</Button></Link>
+            <Link to="/debate"><Button variant="primary" size="lg"><Mic className="h-4 w-4" />Start speaking</Button></Link>
+            <Link to={cta}><Button variant="secondary" size="lg">{BRIDGE ? "Try it on a lecture" : ROOTS ? "Find my real gap" : "Start free"}</Button></Link>
             <a href="#how" className="link-line inline-flex min-h-11 items-center">See how it works</a>
           </motion.div>
           <motion.div {...rise(0.25)} className="max-w-[16rem] sm:text-right">
@@ -512,17 +513,17 @@ function Hero({ cta }: { cta: string }) {
 
 /* ---------------------------------------------------------------- speak & debate: the voice-first way in */
 const SPEAK_STEPS = [
-  ["Say your answer", "Pick a question or bring your own, then speak your long answer in English or Hinglish instead of writing it."],
-  ["Defend it", "StudyMate argues back out loud with three challenges. You answer each one by speaking."],
-  ["Take it written", "See what held up and what to strengthen, then copy or download your answer."],
+  ["Debate your answer", "Speak your long answer instead of writing it. StudyMate argues back with three challenges, then hands you the answer written down."],
+  ["Take tests by voice", "In practice and mock tests, say \u201coption B\u201d, \u201csure\u201d, \u201cnext\u201d or \u201cread the question\u201d. No typing, no tapping."],
+  ["Say \u201cHey StudyMate\u201d", "Stuck mid-lecture? Say it, ask your doubt aloud, hear the answer, then say \u201ccontinue\u201d."],
 ];
 
 function SpeakDebate() {
   return (
     <section className="mx-auto mt-20 max-w-[1400px] px-5 sm:px-8">
-      <SectionHead id="speak" eyebrow="Speak & debate" title="Don't write it. Argue it."
+      <SectionHead id="speak" eyebrow="Study by talking" title="Don't write it. Say it."
         action={<Link to="/debate"><Button variant="primary" size="lg"><Mic className="h-4 w-4" />Start speaking</Button></Link>}>
-        No account and no typing needed. Your words appear as you say them, ready to fix if anything is misheard.
+        Check what you understand by talking it through. The debate needs no account; tests and lectures need a free one.
       </SectionHead>
       <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
         {SPEAK_STEPS.map(([t, b], i) => (

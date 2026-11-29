@@ -5,6 +5,7 @@ import { AnimatePresence } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Companion, type FocusNote } from "@/components/Companion";
+import { HeyStudyMate } from "@/components/HeyStudyMate";
 import type { Confidence } from "@/components/ConfidenceLock";
 import { Lightbox } from "@/components/common";
 import { FocusBar, FocusButton, NotesSheet, useLectureFocus, useUnseen } from "@/components/LectureFocus";
@@ -321,6 +322,12 @@ export function LinkStudio({ session: initial, onEnded, onGone }: { session: Stu
           <Button variant="danger" size={focus ? "sm" : undefined} onClick={() => setConfirmEnd(true)} icon={<CircleStop className="h-4 w-4" />}>End lecture</Button>
         </div>
       </div>
+
+      {!gone && (
+        <HeyStudyMate sessionId={session.id}
+          pauseLecture={() => { if (!playing) return false; player.current?.pauseVideo(); return true; }}
+          resumeLecture={() => player.current?.playVideo()} />
+      )}
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="space-y-4">

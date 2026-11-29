@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { AnswerInput } from "@/components/AnswerInput";
+import { VoiceAnswers } from "@/components/VoiceAnswers";
+import type { VoiceCommand } from "@/lib/voiceCommands";
 import { PageHeader } from "@/components/common";
 import { Markdown } from "@/components/Markdown";
 import { EvaluationCard } from "@/components/TeachBack";
@@ -248,6 +250,23 @@ function Runner({ quiz, onDone }: { quiz: Quiz; onDone: (r: Result[], items: Ite
     next(latest);
   };
 
+  // the same actions, said out loud
+  const onVoice = (command: VoiceCommand): string => {
+    if (!item || item.kind === "subjective") return "";
+    if (command.kind === "choose" && !answered) { choose(command.index); return `Picked ${LETTERS[command.index]}. Say "sure" or "not sure".`; }
+    if (command.kind === "truth" && item.kind === "tf" && !answered) { choose(command.value ? 0 : 1); return `Picked ${command.value ? "True" : "False"}. Say "sure" or "not sure".`; }
+    if ((command.kind === "sure" || command.kind === "unsure") && !answered) {
+      if (chosen === null) return "Pick an answer first.";
+      lock(command.kind);
+      return 'Locked in. Say "next".';
+    }
+    if (command.kind === "next") { if (!answered) return "Lock your answer first, or say skip."; next(); return "Next question."; }
+    if (command.kind === "skip" && !answered) { skip(); return "Skipped."; }
+    return "";
+  };
+  const spoken = () => !item ? "" : item.kind === "tf" ? `${item.data.statement}. True or false?`
+    : item.kind === "mcq" ? `${item.data.q}. ${item.data.options.map((o, k) => `Option ${LETTERS[k]}: ${o}`).join(". ")}` : item.data.q;
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).tagName === "TEXTAREA") return;
@@ -270,6 +289,10 @@ function Runner({ quiz, onDone }: { quiz: Quiz; onDone: (r: Result[], items: Ite
         <Button size="sm" variant={rough ? "primary" : "secondary"} aria-pressed={rough} onClick={() => setRough(!rough)} icon={<PenLine className="h-3.5 w-3.5" />}>Rough</Button>
       </div>
       {quiz.notice && <p role="status" className="mb-4 rounded-xl border border-warn/40 bg-bg-soft px-4 py-3 text-[13px] text-fg-soft">{quiz.notice}</p>}
+      <VoiceAnswers className="mb-4" questionKey={i} onCommand={onVoice} read={spoken} paused={item.kind === "subjective"}
+        options={item.kind === "mcq" ? item.data.options.length : item.kind === "tf" ? 2 : 0}
+        hint={item.kind === "tf" ? 'Say "true" or "false", then "sure" or "not sure", then "next". "Read the question" reads it out.'
+          : 'Say "option B", then "sure" or "not sure", then "next". "Read the question" reads it out.'} />
       <AnimatePresence mode="wait">
         <motion.div key={i} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.2 }}>
           <Card className="p-6 sm:p-8">

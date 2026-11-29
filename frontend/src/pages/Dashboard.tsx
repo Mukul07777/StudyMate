@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, BookOpen, CalendarDays, Camera, Clock, Flame, Hourglass, Layers, Radio, RotateCcw, Snowflake, Target, TrendingDown } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, Camera, Clock, Flame, Hourglass, Layers, Mic, Radio, RotateCcw, Snowflake, Target, TrendingDown } from "lucide-react";
 import { motion } from "motion/react";
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
@@ -146,6 +146,30 @@ function TodayBreakdown({ byActivity }: { byActivity: Record<string, number> }) 
   );
 }
 
+/** Voice is the quickest way in: the four things a student can do by talking. */
+const BY_VOICE = [
+  { to: "/app/debate", title: "Debate your answer", body: "Say it, defend it, get it written." },
+  { to: "/app/practice", title: "Practise out loud", body: "Answer questions by talking." },
+  { to: "/app/mock", title: "Mock test by voice", body: "\u201cOption B\u201d, \u201cnext\u201d, \u201cmark it\u201d." },
+  { to: "/app/studio", title: "Hey StudyMate", body: "Ask a doubt mid-lecture, aloud." },
+];
+
+function StudyByVoice() {
+  return (
+    <Card className="p-5">
+      <div className="flex items-center gap-2 text-sm font-semibold"><Mic className="h-4 w-4 text-accent" />Study by talking</div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {BY_VOICE.map((v) => (
+          <Link key={v.to} to={v.to} className="lift rounded-xl border border-line bg-bg-soft p-4">
+            <div className="text-sm font-semibold text-fg">{v.title}</div>
+            <div className="mt-1 text-xs leading-relaxed text-muted">{v.body}</div>
+          </Link>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
 export default function Dashboard() {
   const tr = useT();
   const user = useAuth((s) => s.user);
@@ -194,6 +218,7 @@ export default function Dashboard() {
         </div>
       </motion.div>
 
+      <StudyByVoice />
       <MentorNudge />
       <RealGap />
       {hasSyllabus(user?.exam_target) && <PlanStrip />}

@@ -5,6 +5,7 @@ import { Logo } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { canListen, createListener, hush, speak, splitSendPhrase } from "@/lib/voiceChat";
 import { cn } from "@/lib/utils";
+import { tidyFillers } from "@/lib/voiceCommands";
 import { useAuth } from "@/stores/auth";
 import { useTheme } from "@/stores/theme";
 
@@ -68,7 +69,7 @@ export default function Debate({ embedded = false }: { embedded?: boolean }) {
     onFinal: (phrase: string) => {
       if (!phrase) return;
       if (target.current === "own") return setOwn((before) => `${before} ${phrase}`.trim());
-      const { text, send } = splitSendPhrase(`${answerRef.current} ${phrase}`.trim());
+      const { text, send } = splitSendPhrase(`${answerRef.current} ${tidyFillers(phrase)}`.trim());
       write(text);
       if (send) sendRef.current();
     },

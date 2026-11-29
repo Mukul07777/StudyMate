@@ -3,6 +3,7 @@ import { useCallback, useRef } from "react";
 import { SPEECH_LANGS, useDictation } from "@/lib/speech";
 import { cn, formatDuration } from "@/lib/utils";
 import { useAuth } from "@/stores/auth";
+import { tidyFillers } from "@/lib/voiceCommands";
 
 /** An answer the student can type, speak, or both: spoken words land in the same text, where they can be fixed. */
 export function AnswerInput({ value, onChange, placeholder, hint, className, minHeight = "min-h-40", disabled }: {
@@ -12,7 +13,9 @@ export function AnswerInput({ value, onChange, placeholder, hint, className, min
 }) {
   const latest = useRef(value);
   latest.current = value;
-  const append = useCallback((text: string) => {
+  const append = useCallback((spoken: string) => {
+    const text = tidyFillers(spoken);  // the "um"s don't belong in the answer
+    if (!text) return;
     const before = latest.current.trimEnd();
     onChange(before ? `${before} ${text}` : text.charAt(0).toUpperCase() + text.slice(1));
   }, [onChange]);

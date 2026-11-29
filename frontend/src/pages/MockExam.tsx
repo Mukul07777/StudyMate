@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, CloudOff, Delete, LayoutGrid, Loader2, Maximize, Minimize, PenLine, Send } from "lucide-react";
 import { RoughPad } from "@/components/RoughPad";
+import { VoiceAnswers } from "@/components/VoiceAnswers";
+import type { VoiceCommand } from "@/lib/voiceCommands";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
@@ -239,6 +241,30 @@ function Exam({ test }: { test: MockDetail }) {
     setResponses((r) => ({ ...r, [q.id]: { ...(r[q.id] ?? {}), a: null, v: true } }));
   };
 
+  // the same actions, said out loud. Submitting takes two steps, so a stray word can't end a test.
+  const onVoice = (command: VoiceCommand): string => {
+    if (confirm) {
+      if (command.kind === "confirm") { finish(); return "Submitting."; }
+      if (command.kind === "cancel" || command.kind === "previous") { setConfirm(false); return "Back to the test."; }
+      return 'Say "yes submit" or "cancel".';
+    }
+    if (command.kind === "choose" && q.qtype === "mcq") { setDraft(String(command.index)); return `Picked ${command.index + 1}. Say "next" to save.`; }
+    if (command.kind === "value" && q.qtype !== "mcq") { setDraft(command.value); return `Entered ${command.value}. Say "next" to save.`; }
+    if (command.kind === "sure" || command.kind === "unsure") {
+      if (draft === null) return "Pick an answer first.";
+      setResponses((r) => ({ ...r, [q.id]: { ...(r[q.id] ?? { a: null }), c: command.kind as "sure" | "unsure" } }));
+      return command.kind === "sure" ? "Noted: sure." : "Noted: guessing.";
+    }
+    if (command.kind === "next") { saveNext(); return "Saved. Next question."; }
+    if (command.kind === "skip") { go(idx + 1); return "Skipped."; }
+    if (command.kind === "previous") { go(idx - 1); return "Previous question."; }
+    if (command.kind === "mark") { if (draft === null) markNext(); else saveMark(); return "Marked for review."; }
+    if (command.kind === "clear") { clear(); return "Answer cleared."; }
+    if (command.kind === "submit") { setConfirm(true); return 'Say "yes submit" or "cancel".'; }
+    return "";
+  };
+  const spoken = () => `Question ${q.no}. ${shown.question}. ${(q.qtype === "mcq" && shown.options) ? shown.options.map((o, i) => `Option ${"ABCD"[i] ?? i + 1}: ${o}`).join(". ") : "Say the number."}`;
+
   // keyboard: 1-4 pick an option, Enter = Save & Next
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -334,6 +360,10 @@ function Exam({ test }: { test: MockDetail }) {
               {lang === "hi" && !q.hindi?.question && (
                 <p className="mt-3 text-xs text-muted" lang="hi">इस प्रश्न का हिंदी अनुवाद उपलब्ध नहीं है — अंग्रेज़ी में दिखाया गया है।</p>
               )}
+              <VoiceAnswers className="mt-4" questionKey={q.id} onCommand={onVoice} read={spoken} numeric={q.qtype !== "mcq"}
+                options={q.qtype === "mcq" ? shown.options?.length ?? 4 : 0}
+                hint={q.qtype === "mcq" ? 'Say "option B", "next", "previous", "mark for review", "read the question" or "submit the test".'
+                  : 'Say the number, then "next". Also "previous", "mark for review", "read the question", "submit the test".'} />
               <Markdown className="mt-4 text-[15.5px] leading-relaxed text-fg">{shown.question}</Markdown>
               <QuestionFigures q={q} className="mt-4" />
 
@@ -402,7 +432,7 @@ function Exam({ test }: { test: MockDetail }) {
       <Dialog open={paletteOpen} onClose={() => setPaletteOpen(false)} title={`${subject} · questions`}>{palette}</Dialog>
 
       <Dialog open={confirm} onClose={() => !submit.isPending && setConfirm(false)} wide title="Submit your test?"
-        subtitle={`${clock(remaining)} still on the clock. You can't change answers after submitting.`}>
+        subtitle={`${clock(remaining)} still on the clock. You can't change answers after submitting. By voice: say “yes submit” or “cancel”.`}>
         {/* phones: one block per subject, so no column hides off the side of the dialog */}
         <div className="space-y-2 sm:hidden">
           {summary.map((s) => (
