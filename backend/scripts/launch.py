@@ -21,6 +21,10 @@ for _stream in (sys.stdout, sys.stderr):  # a console or log file in an old Wind
 sys.path.insert(0, str(BACKEND))
 os.chdir(BACKEND)
 
+from scripts import local_secret  # noqa: E402
+
+local_secret.ensure(BACKEND / ".env")  # before the settings are read: logins can't be signed without it
+
 import app  # noqa: E402,F401  (Windows MSVC runtime preload happens on import)
 import uvicorn  # noqa: E402
 
@@ -72,7 +76,7 @@ def open_when_ready(port: int, url: str) -> None:
                 for address in lan_addresses():
                     print(f"  On your phone : http://{address}:{port}   (same Wi-Fi; type this in the StudyMate app)")
             # the models and OCR engines are in the log lines above (the public health check leaves them out)
-            print(f"  AI notes : {'ON' if llm['available'] else 'OFFLINE mode - add GROQ_API_KEY to backend/.env for AI notes'}")
+            print(f"  AI notes : {'ON' if llm['available'] else 'OFFLINE mode - add GEMINI_API_KEY to backend/.env for AI notes'}")
             print("\n  Keep this window open while you study. Press Ctrl+C to stop.\n")
             if "--no-browser" not in sys.argv:
                 webbrowser.open(url)

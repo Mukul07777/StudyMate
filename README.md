@@ -80,4 +80,5 @@ Copy `.env.example` to `.env`, fill in what you have, and restart. `GEMINI_API_K
 ## Development
 
 Windows: double-click `run.bat` (Python 3.11 or 3.12 and Node.js 20+), then open <http://localhost:8000>.
+With `run.bat`, keys go in `backend/.env`.
 Tests: `cd backend && python -m pytest`.
